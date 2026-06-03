@@ -14,63 +14,78 @@
   --amber:#8B5E00;--amber-light:#FDF3DC;
   --blue:#1A3A5C;--blue-light:#EAF0F8;
   --teal:#0A4A3A;--teal-light:#E5F2EE;
-  --red:#7A2020;--red-light:#FDF0F0;
   --warn:#7A3500;--warn-bg:#FDF0E8;
   --info:#1A3A5C;--info-bg:#EAF0F8;
+  --topbar-h:48px;--nav-h:52px;
   --r:10px;--rlg:16px;
+  --total-fixed:var(--topbar-h);
   --sh:0 1px 3px rgba(0,0,0,.06),0 4px 16px rgba(0,0,0,.04);
   --shmd:0 2px 8px rgba(0,0,0,.08),0 8px 32px rgba(0,0,0,.06);
-  --nav-h:52px;
 }
 html{scroll-behavior:smooth}
-body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);font-size:15px;line-height:1.65;min-height:100vh}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);font-size:15px;line-height:1.65;
+  padding-top:var(--topbar-h);}
 button{font-family:inherit;cursor:pointer}
 input,select{font-family:inherit}
 
-/* ── TOP BAR ── */
-.top-bar{background:#0F3D26;padding:7px 0;border-bottom:1px solid rgba(255,255,255,.08)}
-.top-bar-in{max-width:900px;margin:0 auto;padding:0 24px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+/* ══ TOP BAR — FIXED ══ */
+.top-bar{
+  position:fixed;top:0;left:0;right:0;z-index:400;
+  background:#0F3D26;height:var(--topbar-h);
+  border-bottom:1px solid rgba(255,255,255,.08);
+  box-shadow:0 2px 8px rgba(0,0,0,.18);
+}
+.top-bar-in{max-width:900px;margin:0 auto;padding:0 24px;height:100%;display:flex;align-items:center;justify-content:space-between;gap:12px}
 .top-bar-left{display:flex;align-items:center;gap:10px}
-.top-bar-emblem{width:32px;height:32px;background:rgba(255,255,255,.12);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0}
-.top-bar-name{color:#fff}
-.top-bar-name strong{display:block;font-size:13px;font-weight:600;line-height:1.3}
-.top-bar-name span{font-size:11px;color:rgba(255,255,255,.6)}
-.top-bar-right{font-size:11px;color:rgba(255,255,255,.5);text-align:right}
+.top-bar-emblem{width:30px;height:30px;background:rgba(255,255,255,.12);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0}
+.top-bar-name strong{display:block;font-size:13px;font-weight:600;color:#fff;line-height:1.3}
+.top-bar-name span{font-size:11px;color:rgba(255,255,255,.55)}
+.top-bar-right{font-size:11px;color:rgba(255,255,255,.45);text-align:right;white-space:nowrap}
 
-/* ── HERO ── */
-.hero{background:var(--accent);color:#fff;padding:40px 0 36px;position:relative;overflow:hidden}
-.hero::before{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg width='52' height='52' viewBox='0 0 52 52' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23fff' fill-opacity='.04'%3E%3Cpath d='M26 0h2v52h-2zM0 26v2h52v-2z'/%3E%3C/g%3E%3C/svg%3E")}
-.hero-in{max-width:900px;margin:0 auto;padding:0 24px;position:relative}
-.hero-top{display:flex;align-items:flex-start;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-bottom:28px}
-.hero-badge{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);border-radius:20px;padding:4px 12px;font-size:11px;font-weight:500;letter-spacing:.05em;color:rgba(255,255,255,.9);margin-bottom:14px}
-.hero h1{font-family:'Playfair Display',serif;font-size:clamp(22px,4vw,36px);font-weight:700;line-height:1.2;color:#fff;margin-bottom:8px}
-.hero-sub{font-size:14px;color:rgba(255,255,255,.72);max-width:520px;line-height:1.7}
-.hero-stats{display:flex;gap:28px;flex-wrap:wrap}
-.stat-v{font-family:'DM Mono',monospace;font-size:20px;font-weight:500;color:#fff;display:block}
-.stat-l{font-size:10px;color:rgba(255,255,255,.55);text-transform:uppercase;letter-spacing:.07em;margin-top:2px;display:block}
-.hero-chip{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.15);border-radius:var(--r);padding:10px 14px;font-size:12px;color:rgba(255,255,255,.8);text-align:right;line-height:1.9;flex-shrink:0}
-.hero-chip strong{display:block;color:#fff;font-size:13px;margin-bottom:2px}
-
-/* ── NAV ── */
-.nav-bar{background:var(--surface);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:200;box-shadow:0 1px 4px rgba(0,0,0,.06)}
+/* ══ NAV BAR — STICKY di bawah hero ══ */
+.nav-bar{
+  position:sticky;top:var(--topbar-h);left:0;right:0;z-index:300;
+  background:var(--surface);border-bottom:1px solid var(--border);
+  box-shadow:0 1px 4px rgba(0,0,0,.06);
+}
 .nav-in{max-width:900px;margin:0 auto;padding:0 24px;display:flex;overflow-x:auto;scrollbar-width:none}
 .nav-in::-webkit-scrollbar{display:none}
-.tab-btn{flex-shrink:0;padding:0 15px;height:var(--nav-h);font-size:13px;font-weight:500;color:var(--muted);border:none;background:none;border-bottom:2px solid transparent;transition:all .18s;white-space:nowrap;display:flex;align-items:center;gap:5px}
+.tab-btn{flex-shrink:0;padding:0 16px;height:var(--nav-h);font-size:13px;font-weight:500;color:var(--muted);border:none;background:none;border-bottom:2px solid transparent;transition:all .18s;white-space:nowrap;display:flex;align-items:center;gap:5px}
 .tab-btn:hover{color:var(--accent)}
 .tab-btn.active{color:var(--accent);border-bottom-color:var(--accent)}
 
-/* ── MAIN ── */
+/* ══ HERO ══ */
+.hero{background:var(--accent);color:#fff;padding:40px 0 36px;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg width='52' height='52' viewBox='0 0 52 52' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23fff' fill-opacity='.04'%3E%3Cpath d='M26 0h2v52h-2zM0 26v2h52v-2z'/%3E%3C/g%3E%3C/svg%3E")}
+.hero-in{max-width:900px;margin:0 auto;padding:0 24px;position:relative}
+.hero-badge{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);border-radius:20px;padding:4px 12px;font-size:11px;font-weight:500;letter-spacing:.05em;color:rgba(255,255,255,.9);margin-bottom:14px}
+.hero h1{font-family:'Playfair Display',serif;font-size:clamp(22px,4vw,36px);font-weight:700;line-height:1.2;color:#fff;margin-bottom:8px}
+.hero-sub{font-size:14px;color:rgba(255,255,255,.72);max-width:580px;line-height:1.7}
+
+/* ══ MAIN ══ */
 .main{max-width:900px;margin:0 auto;padding:32px 24px 96px}
 .tab-pane{display:none}
 .tab-pane.active{display:block;animation:fadeIn .22s ease}
 @keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
-
 .sh{margin-bottom:22px}
 .sh-tag{display:inline-block;font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);background:var(--accent-light);padding:3px 10px;border-radius:4px;margin-bottom:7px}
 .sh h2{font-family:'Playfair Display',serif;font-size:clamp(18px,3vw,24px);font-weight:700;margin-bottom:5px}
-.sh p{font-size:14px;color:var(--muted);max-width:620px;line-height:1.7}
+.sh p{font-size:14px;color:var(--muted);max-width:640px;line-height:1.7}
 
-/* ── FLOW ── */
+/* ══ KAPASITAS SUBTAB ══ */
+.kap-bar{display:flex;gap:0;background:var(--surface);border:1px solid var(--border);border-radius:var(--rlg);overflow:hidden;margin-bottom:22px;box-shadow:var(--sh)}
+.kap-btn{flex:1;padding:12px 0;font-size:14px;font-weight:500;color:var(--muted);border:none;background:none;border-right:1px solid var(--border);transition:all .18s;display:flex;flex-direction:column;align-items:center;gap:2px}
+.kap-btn:last-child{border-right:none}
+.kap-btn:hover{background:var(--accent-light);color:var(--accent)}
+.kap-btn.active{background:var(--accent);color:#fff}
+.kap-btn .kap-num{font-family:'DM Mono',monospace;font-size:18px;font-weight:500}
+.kap-btn .kap-lbl{font-size:10px;letter-spacing:.06em;text-transform:uppercase;opacity:.75}
+.kap-info{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:10px 16px;margin-bottom:18px;display:flex;gap:20px;flex-wrap:wrap}
+.kap-info-item{display:flex;flex-direction:column}
+.kap-info-val{font-family:'DM Mono',monospace;font-size:16px;font-weight:500;color:var(--accent)}
+.kap-info-lbl{font-size:10px;color:var(--faint);text-transform:uppercase;letter-spacing:.06em;margin-top:1px}
+
+/* ══ FLOW ══ */
 .flow-grid{display:flex;flex-direction:column;align-items:center}
 .flow-node{width:100%;max-width:640px;background:var(--surface);border:1.5px solid var(--border);border-radius:var(--rlg);padding:13px 17px;cursor:pointer;transition:all .18s}
 .flow-node:hover{border-color:var(--accent);box-shadow:var(--shmd);transform:translateY(-1px)}
@@ -83,6 +98,7 @@ input,select{font-family:inherit}
 .fn-chevron{margin-left:auto;color:var(--faint);font-size:20px;transition:transform .2s;line-height:1}
 .fn-specs{display:flex;gap:6px;flex-wrap:wrap;margin-top:9px;padding-top:9px;border-top:1px solid var(--border2)}
 .spec-pill{font-family:'DM Mono',monospace;font-size:10px;padding:3px 7px;border-radius:4px;background:var(--bg);color:var(--muted);border:1px solid var(--border)}
+.spec-pill.hi{background:var(--accent-light);color:var(--accent);border-color:var(--accent-light)}
 .flow-arr{width:100%;max-width:640px;display:flex;flex-direction:column;align-items:center;padding:2px 0}
 .arr-line{width:2px;height:22px;background:var(--border);transition:background .2s}
 .arr-head{width:0;height:0;border-left:5px solid transparent;border-right:5px solid transparent;border-top:7px solid var(--border);transition:border-top-color .2s}
@@ -113,6 +129,7 @@ input,select{font-family:inherit}
 .dim-tbl td{padding:4px 0;font-size:12px;vertical-align:top}
 .dim-tbl td:first-child{color:var(--muted);width:54%}
 .dim-tbl td:last-child{font-family:'DM Mono',monospace;font-weight:500;text-align:right}
+.dim-tbl td.hi{color:var(--accent);font-weight:600}
 .eq-item{padding:5px 0;border-bottom:1px solid var(--border2);font-size:12px}
 .eq-item:last-child{border-bottom:none}
 .eq-nm{font-weight:500;margin-bottom:1px}
@@ -126,7 +143,7 @@ input,select{font-family:inherit}
 .alert-ok{background:var(--accent-light);border-left:3px solid var(--accent);color:var(--accent)}
 .alert-icon{font-size:15px;flex-shrink:0;margin-top:1px}
 
-/* ── KALKULATOR ── */
+/* ══ KALKULATOR ══ */
 .calc-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:18px}
 .calc-form{background:var(--surface);border:1px solid var(--border);border-radius:var(--rlg);padding:20px}
 .calc-result{background:var(--accent);border-radius:var(--rlg);padding:20px;color:#fff}
@@ -137,10 +154,10 @@ input,select{font-family:inherit}
 .calc-btn{width:100%;padding:10px;background:var(--accent);color:#fff;border:none;border-radius:var(--r);font-size:14px;font-weight:600;transition:background .15s}
 .calc-btn:hover{background:var(--accent2)}
 .res-title{font-size:10px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:rgba(255,255,255,.55);margin-bottom:12px}
-.res-row{display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-bottom:1px solid rgba(255,255,255,.1)}
+.res-row{display:flex;justify-content:space-between;align-items:flex-start;padding:7px 0;border-bottom:1px solid rgba(255,255,255,.1)}
 .res-row:last-child{border-bottom:none}
 .res-label{font-size:12px;color:rgba(255,255,255,.72)}
-.res-val{font-family:'DM Mono',monospace;font-size:14px;font-weight:500}
+.res-val{font-family:'DM Mono',monospace;font-size:14px;font-weight:500;text-align:right}
 .res-val.big{font-size:20px}
 .res-note{font-size:10px;color:rgba(255,255,255,.45);text-align:right;margin-top:1px}
 .unit-tbl-wrap{overflow-x:auto;border-radius:var(--rlg);border:1px solid var(--border);background:var(--surface)}
@@ -152,7 +169,7 @@ input,select{font-family:inherit}
 .unit-tbl tr:nth-child(even){background:var(--bg)}
 .mono{font-family:'DM Mono',monospace;font-weight:500}
 
-/* ── BAKU MUTU ── */
+/* ══ BAKU MUTU ══ */
 .bm-wrap{overflow-x:auto;border-radius:var(--rlg);border:1px solid var(--border);background:var(--surface)}
 .bm-tbl{width:100%;border-collapse:collapse;font-size:13px}
 .bm-tbl thead tr{background:var(--accent);color:#fff}
@@ -162,14 +179,11 @@ input,select{font-family:inherit}
 .bm-tbl tr:nth-child(even){background:var(--bg)}
 .bm-val{font-family:'DM Mono',monospace;font-weight:600;background:var(--accent-light);color:var(--accent);padding:2px 8px;border-radius:4px;font-size:12px;display:inline-block}
 .bm-note{font-size:11px;color:var(--faint);margin-top:3px}
-.status-ok{display:inline-flex;align-items:center;gap:4px;font-size:11px;color:var(--accent);font-weight:500}
-.status-ok::before{content:'●';font-size:8px}
 
-/* ── OPERASI ── */
+/* ══ OPERASI ══ */
 .cl-tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}
 .cl-tab{padding:6px 13px;border-radius:20px;border:1px solid var(--border);background:var(--surface);font-size:12px;font-weight:500;color:var(--muted);transition:all .15s}
 .cl-tab.active,.cl-tab:hover{background:var(--accent-light);border-color:var(--accent);color:var(--accent)}
-.cl-pane{display:none}.cl-pane.active{display:block}
 .cl-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--rlg);overflow:hidden}
 .cl-prog-wrap{padding:13px 16px 9px}
 .cl-prog-lbl{font-size:12px;color:var(--muted);display:flex;justify-content:space-between;margin-bottom:5px}
@@ -195,7 +209,7 @@ input,select{font-family:inherit}
 .fM{background:#FDF3DC;color:#8B5E00}.fQ{background:#F5EAF8;color:#5A0F7A}
 .fY{background:#FDF0F0;color:#7A2020}
 
-/* ── TROUBLESHOOTING ── */
+/* ══ TROUBLESHOOTING ══ */
 .ts-acc{border:1px solid var(--border);border-radius:var(--rlg);overflow:hidden;background:var(--surface)}
 .ts-item{border-bottom:1px solid var(--border)}.ts-item:last-child{border-bottom:none}
 .ts-trigger{width:100%;padding:13px 17px;background:none;border:none;text-align:left;display:flex;align-items:center;gap:11px;transition:background .15s;cursor:pointer}
@@ -213,41 +227,7 @@ input,select{font-family:inherit}
 .sev{font-size:10px;font-weight:600;padding:2px 6px;border-radius:4px;margin-left:6px}
 .sev-H{background:#FDF0F0;color:#7A2020}.sev-M{background:#FDF3DC;color:#8B5E00}.sev-L{background:#E8F3EC;color:#1B5E3B}
 
-/* ── PERBANDINGAN ── */
-.cmp-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:18px}
-.tech-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--rlg);overflow:hidden}
-.tech-card.rec{border-color:var(--accent);border-width:2px}
-.tech-hdr{padding:14px 18px;border-bottom:1px solid var(--border)}
-.tech-tag{font-size:10px;font-weight:600;padding:2px 8px;border-radius:4px;margin-bottom:7px;display:inline-block}
-.tech-hdr h3{font-family:'Playfair Display',serif;font-size:17px;font-weight:700;margin-bottom:3px}
-.tech-hdr p{font-size:12px;color:var(--muted)}
-.tech-body{padding:14px 18px}
-.tech-pros h5{font-size:11px;font-weight:600;color:var(--accent);text-transform:uppercase;letter-spacing:.06em;margin-bottom:5px}
-.tech-cons{margin-top:10px}
-.tech-cons h5{font-size:11px;font-weight:600;color:var(--warn);text-transform:uppercase;letter-spacing:.06em;margin-bottom:5px}
-.tech-li{font-size:12px;color:var(--muted);padding:2px 0 2px 12px;position:relative;line-height:1.6}
-.tech-li::before{position:absolute;left:0;font-size:10px;top:3px}
-.tech-pros .tech-li::before{content:'✓';color:var(--accent)}.tech-cons .tech-li::before{content:'✗';color:var(--warn)}
-.cmp-tbl-wrap{overflow-x:auto;border-radius:var(--rlg);border:1px solid var(--border);background:var(--surface)}
-.cmp-tbl{width:100%;border-collapse:collapse;font-size:13px}
-.cmp-tbl th{padding:9px 13px;background:var(--accent);color:#fff;font-weight:500;font-size:11px;letter-spacing:.04em;text-align:left}
-.cmp-tbl td{padding:8px 13px;border-bottom:1px solid var(--border)}
-.cmp-tbl tr:last-child td{border-bottom:none}
-.cmp-tbl tr:nth-child(even){background:var(--bg)}
-.wn{font-size:10px;font-weight:600;padding:2px 7px;border-radius:4px}
-.wM{background:var(--accent-light);color:var(--accent)}.wB{background:var(--amber-light);color:var(--amber)}.wX{background:var(--blue-light);color:var(--blue)}
-
-/* ── REGULASI ── */
-.reg-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--rlg);padding:18px;display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:start}
-.reg-card.pri{border-color:var(--accent);border-left-width:3px}.reg-card+.reg-card{margin-top:13px}
-.reg-icon{width:44px;height:44px;border-radius:var(--r);background:var(--accent-light);display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
-.reg-num{font-size:12px;color:var(--accent);font-weight:600;margin-bottom:3px}
-.reg-title{font-weight:600;font-size:14px;margin-bottom:9px}
-.reg-item{font-size:13px;color:var(--muted);display:flex;gap:7px;align-items:flex-start;padding:5px 0;border-bottom:1px solid var(--border2)}
-.reg-item:last-child{border-bottom:none}
-.reg-item::before{content:'§';color:var(--accent);font-weight:700;flex-shrink:0;font-size:12px;margin-top:1px}
-
-/* ── GLOSARIUM ── */
+/* ══ GLOSARIUM ══ */
 .gloss-search{width:100%;padding:9px 13px;border:1px solid var(--border);border-radius:var(--r);font-size:14px;background:var(--surface);color:var(--text);margin-bottom:14px;transition:border .15s}
 .gloss-search:focus{outline:none;border-color:var(--accent)}
 .gloss-letter{font-family:'DM Mono',monospace;font-size:11px;font-weight:600;color:var(--faint);padding:7px 0 3px;letter-spacing:.1em;border-bottom:1px solid var(--border2);margin-bottom:3px}
@@ -258,7 +238,7 @@ input,select{font-family:inherit}
 .gloss-cat{display:inline-block;font-size:10px;padding:1px 6px;border-radius:3px;background:var(--accent-light);color:var(--accent);margin-left:5px;vertical-align:middle}
 .gloss-hidden{display:none}
 
-/* ── FOOTER ── */
+/* ══ FOOTER ══ */
 .footer{background:#0F3D26;color:rgba(255,255,255,.7);padding:28px 24px;margin-top:40px}
 .footer-in{max-width:900px;margin:0 auto;display:grid;grid-template-columns:1fr auto;gap:24px;align-items:start}
 .footer-left strong{display:block;color:#fff;font-size:14px;margin-bottom:4px}
@@ -268,65 +248,34 @@ input,select{font-family:inherit}
 .footer-divider{border-top:1px solid rgba(255,255,255,.1);margin-top:16px;padding-top:14px;font-size:11px;color:rgba(255,255,255,.4);text-align:center}
 
 @media(max-width:640px){
-  .ipo-row,.det-grid,.calc-grid,.cmp-grid{grid-template-columns:1fr}
+  .ipo-row,.det-grid,.calc-grid{grid-template-columns:1fr}
   .ipo-col{border-right:none;border-bottom:1px solid var(--border)}
   .ipo-col:last-child{border-bottom:none}
   .ts-body.open{grid-template-columns:1fr}
-  .reg-card,.footer-in{grid-template-columns:1fr}
+  .footer-in{grid-template-columns:1fr}
   .footer-right{text-align:left}
-  .hero-stats{gap:16px}
   .gloss-item{flex-direction:column;gap:3px}.gloss-term{min-width:0}
-}
-@media print{
-  .nav-bar,.top-bar,.cl-tabs,.calc-btn{display:none!important}
-  .tab-pane{display:block!important}
+  .kap-btn .kap-num{font-size:15px}
 }
 </style>
 </head>
 <body>
 
-<!-- TOP BAR -->
+<!-- ══ TOP BAR FIXED ══ -->
 <div class="top-bar">
   <div class="top-bar-in">
     <div class="top-bar-left">
       <div class="top-bar-emblem">🏛️</div>
       <div class="top-bar-name">
         <strong>Dinas Lingkungan Hidup Kota Tasikmalaya</strong>
-        <span>Pemerintah Kota Tasikmalaya — Provinsi Jawa Barat</span>
+        <span>Pedoman Teknis IPAL Dapur SPPG Program Makan Bergizi Gratis</span>
       </div>
     </div>
-    <div class="top-bar-right">Pedoman Teknis IPAL SPPG<br>Program Makan Bergizi Gratis</div>
+    <div class="top-bar-right">Pedoman Teknis IPAL SPPG · Program MBG</div>
   </div>
 </div>
 
-<!-- HERO -->
-<div class="hero">
-  <div class="hero-in">
-    <div class="hero-top">
-      <div>
-        <div class="hero-badge">⬡ Kepmen LH/BPLH No. 2760 Tahun 2025</div>
-        <h1>Pedoman Teknis IPAL<br>Dapur SPPG Program MBG</h1>
-        <p class="hero-sub">Instalasi Pengolahan Air Limbah untuk Satuan Pelayanan Pemenuhan Gizi — teknologi MBBR, kapasitas 2.000 porsi/hari. Diterbitkan oleh Dinas Lingkungan Hidup Kota Tasikmalaya.</p>
-      </div>
-      <div class="hero-chip">
-        <strong>Dinas Lingkungan Hidup<br>Kota Tasikmalaya</strong>
-        Kepmen LH No. 2760/2025<br>
-        Teknologi: MBBR<br>
-        Kapasitas: 2.000 porsi/hari<br>
-        Versi 1.0 — 2026
-      </div>
-    </div>
-    <div class="hero-stats">
-      <div><span class="stat-v">20 m³</span><span class="stat-l">Debit harian</span></div>
-      <div><span class="stat-v">7 unit</span><span class="stat-l">Unit proses</span></div>
-      <div><span class="stat-v">≥90%</span><span class="stat-l">Efisiensi BOD</span></div>
-      <div><span class="stat-v">28,6 m³</span><span class="stat-l">Total volume</span></div>
-      <div><span class="stat-v">3 bulan</span><span class="stat-l">Frekuensi sampling</span></div>
-    </div>
-  </div>
-</div>
-
-<!-- NAV -->
+<!-- ══ NAV BAR FIXED ══ -->
 <div class="nav-bar">
   <div class="nav-in">
     <button class="tab-btn active" onclick="showTab('flow',this)">🔄 Skema Proses</button>
@@ -334,22 +283,47 @@ input,select{font-family:inherit}
     <button class="tab-btn" onclick="showTab('bm',this)">📊 Baku Mutu</button>
     <button class="tab-btn" onclick="showTab('ops',this)">🔧 Operasi & Perawatan</button>
     <button class="tab-btn" onclick="showTab('ts',this)">⚠️ Troubleshooting</button>
-    <button class="tab-btn" onclick="showTab('cmp',this)">⚖️ Perbandingan Teknologi</button>
-    <button class="tab-btn" onclick="showTab('reg',this)">📋 Regulasi</button>
     <button class="tab-btn" onclick="showTab('gls',this)">📖 Glosarium</button>
   </div>
 </div>
 
-<!-- MAIN -->
+<!-- ══ HERO ══ -->
+<div class="hero">
+  <div class="hero-in">
+    <div class="hero-badge">⬡ Kepmen LH/BPLH No. 2760 Tahun 2025</div>
+    <h1>Pedoman Teknis IPAL<br>Dapur SPPG Program MBG</h1>
+    <p class="hero-sub">Instalasi Pengolahan Air Limbah untuk Satuan Pelayanan Pemenuhan Gizi.</p>
+  </div>
+</div>
+
+<!-- ══ MAIN ══ -->
 <div class="main">
 
 <!-- ═══ TAB 1: SKEMA PROSES ═══ -->
 <div id="tab-flow" class="tab-pane active">
   <div class="sh">
     <span class="sh-tag">Alur Pengolahan</span>
-    <h2>Skema proses IPAL — klik setiap unit untuk detail</h2>
-    <p>Tujuh unit proses berurutan sesuai Lampiran II Kepmen LH No. 2760/2025. Klik setiap unit untuk melihat dimensi bak, peralatan, bahan konstruksi, dan mekanisme proses lengkap.</p>
+    <h2>Skema proses IPAL — pilih kapasitas dapur</h2>
+    <p>Pilih kapasitas produksi dapur SPPG untuk melihat skema proses dan dimensi unit yang sesuai. Klik setiap unit untuk detail lengkap.</p>
   </div>
+
+  <!-- SUBTAB KAPASITAS -->
+  <div class="kap-bar">
+    <button class="kap-btn" id="kap-1000" onclick="setKap(1000,this)">
+      <span class="kap-num">1.000</span><span class="kap-lbl">porsi / hari</span>
+    </button>
+    <button class="kap-btn active" id="kap-2000" onclick="setKap(2000,this)">
+      <span class="kap-num">2.000</span><span class="kap-lbl">porsi / hari</span>
+    </button>
+    <button class="kap-btn" id="kap-3000" onclick="setKap(3000,this)">
+      <span class="kap-num">3.000</span><span class="kap-lbl">porsi / hari</span>
+    </button>
+  </div>
+
+  <!-- INFO STRIP -->
+  <div class="kap-info" id="kapInfo"></div>
+
+  <!-- FLOW DIAGRAM -->
   <div class="flow-grid" id="flowGrid"></div>
   <div id="detailPanel" style="width:100%;max-width:640px;margin:0 auto"></div>
 </div>
@@ -359,7 +333,7 @@ input,select{font-family:inherit}
   <div class="sh">
     <span class="sh-tag">Perencanaan</span>
     <h2>Kalkulator dimensi IPAL</h2>
-    <p>Masukkan kapasitas SPPG untuk menghitung estimasi debit air limbah dan dimensi setiap unit proses berdasarkan standar Kepmen LH No. 2760/2025.</p>
+    <p>Masukkan kapasitas SPPG untuk menghitung estimasi debit dan dimensi unit proses berdasarkan standar Kepmen LH No. 2760/2025.</p>
   </div>
   <div class="calc-grid">
     <div class="calc-form">
@@ -377,9 +351,9 @@ input,select{font-family:inherit}
     </div>
     <div class="calc-result"><div class="res-title">Hasil Perhitungan</div><div id="calcRows"></div></div>
   </div>
-  <div class="sh" style="margin-top:28px"><h2 style="font-size:18px">Tabel dimensi unit proses</h2><p>Dimensi proporsional sesuai standar Kepmen 2760/2025.</p></div>
-  <div class="unit-tbl-wrap"><table class="unit-tbl"><thead><tr><th>No.</th><th>Unit Proses</th><th>Volume (m³)</th><th>P (m)</th><th>L (m)</th><th>H_eff (m)</th><th>H_total (m)</th><th>HRT</th></tr></thead><tbody id="dimTbody"></tbody></table></div>
-  <div class="alert alert-info" style="margin-top:12px"><span class="alert-icon">ℹ</span><div><strong>Catatan:</strong> Dimensi merupakan estimasi awal. Desain final wajib diverifikasi oleh insinyur teknik lingkungan berlisensi dan disesuaikan kondisi lapangan aktual.</div></div>
+  <div class="sh" style="margin-top:28px"><h2 style="font-size:18px">Tabel dimensi unit proses</h2></div>
+  <div class="unit-tbl-wrap"><table class="unit-tbl"><thead><tr><th>Unit Proses</th><th>Volume (m³)</th><th>P (m)</th><th>L (m)</th><th>H_eff (m)</th><th>H_total (m)</th><th>HRT</th></tr></thead><tbody id="dimTbody"></tbody></table></div>
+  <div class="alert alert-info" style="margin-top:12px"><span class="alert-icon">ℹ</span><div><strong>Catatan:</strong> Dimensi merupakan estimasi awal berdasarkan standar Kepmen 2760/2025. Desain final wajib diverifikasi insinyur teknik lingkungan berlisensi.</div></div>
 </div>
 
 <!-- ═══ TAB 3: BAKU MUTU ═══ -->
@@ -387,14 +361,14 @@ input,select{font-family:inherit}
   <div class="sh">
     <span class="sh-tag">Standar Kualitas</span>
     <h2>Baku mutu air limbah effluent IPAL SPPG</h2>
-    <p>Lampiran I Kepmen LH/BPLH No. 2760 Tahun 2025. Kapasitas 20 m³/hari masuk klasifikasi <strong>3 &lt; x ≤ 50 m³/hari</strong>.</p>
+    <p>Lampiran I Kepmen LH/BPLH No. 2760 Tahun 2025. Tiga klasifikasi berdasarkan volume air limbah yang dihasilkan per hari.</p>
   </div>
   <div class="bm-wrap"><table class="bm-tbl">
-    <thead><tr><th>Parameter</th><th>Satuan</th><th>x &gt; 50 m³/hari</th><th>3 &lt; x ≤ 50 m³/hari ★</th><th>x ≤ 3 m³/hari</th><th>Unit pengolahan</th><th>Metode uji</th></tr></thead>
+    <thead><tr><th>Parameter</th><th>Satuan</th><th>x &gt; 50 m³/hari</th><th>3 &lt; x ≤ 50 m³/hari</th><th>x ≤ 3 m³/hari</th><th>Unit pengolahan</th><th>Metode uji</th></tr></thead>
     <tbody>
       <tr><td>pH</td><td>—</td><td>6–9</td><td><span class="bm-val">6–9</span></td><td>6–9</td><td>Seluruh sistem</td><td>pH meter</td></tr>
       <tr><td>BOD₅<div class="bm-note">Kebutuhan oksigen biokimiawi</div></td><td>mg/L</td><td>30</td><td><span class="bm-val">≤ 50</span></td><td>75</td><td>MBBR aerob (removal ≥ 90%)</td><td>SNI 6989.72</td></tr>
-      <tr><td>COD<div class="bm-note">Kebutuhan oksigen kimiawi</div></td><td>mg/L</td><td>100</td><td><span class="bm-val">≤ 100</span></td><td>125</td><td>MBBR anaerob + aerob</td><td>SNI 6989.2</td></tr>
+      <tr><td>COD<div class="bm-note">Kebutuhan oksigen kimiawi</div></td><td>mg/L</td><td>100</td><td><span class="bm-val">≤ 100</span></td><td>125</td><td>Unit anaerob + aerob</td><td>SNI 6989.2</td></tr>
       <tr><td>TSS</td><td>mg/L</td><td>30</td><td><span class="bm-val">≤ 50</span></td><td>—</td><td>Clarifier</td><td>SNI 6989.3</td></tr>
       <tr><td>Amoniak (NH₃-N)</td><td>mg/L</td><td>10</td><td><span class="bm-val">≤ 20</span></td><td>—</td><td>Nitrifikasi MBBR aerob</td><td>SNI 6989.30</td></tr>
       <tr><td>Deterjen Total ***</td><td>mg/L</td><td>5</td><td><span class="bm-val">≤ 10</span></td><td>—</td><td>Biofilm aerob</td><td>MBAS method</td></tr>
@@ -404,10 +378,10 @@ input,select{font-family:inherit}
     </tbody>
   </table></div>
   <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px">
-    <div class="alert alert-info"><span class="alert-icon">★</span><div><strong>Klasifikasi berlaku:</strong> SPPG 2.000 porsi/hari menghasilkan ±20 m³/hari, masuk klasifikasi <strong>3 &lt; x ≤ 50 m³/hari</strong>.</div></div>
-    <div class="alert alert-ok"><span class="alert-icon">📅</span><div><strong>Pemantauan wajib:</strong> Setiap <strong>3 bulan</strong> di titik penaatan, lab. terakreditasi KAN, dilaporkan ke DLH Kota Tasikmalaya.</div></div>
+    <div class="alert alert-info"><span class="alert-icon">ℹ</span><div>Klasifikasi ditentukan oleh <strong>total volume air limbah yang dihasilkan</strong> per hari, bukan kapasitas porsi langsung.</div></div>
+    <div class="alert alert-ok"><span class="alert-icon">📅</span><div>Pemantauan wajib <strong>setiap 3 bulan</strong> di titik penaatan, lab. terakreditasi KAN, dilaporkan ke DLH Kota Tasikmalaya.</div></div>
   </div>
-  <div class="alert alert-warn" style="margin-top:0"><span class="alert-icon">⚠</span><div>*) diukur langsung di titik penaatan · **) jika mengolah air limbah kakus · ***) jika pengolahan dengan klorinasi. Ketidakpatuhan dapat dikenai sanksi administratif hingga pidana (UU 32/2009).</div></div>
+  <div class="alert alert-warn" style="margin-top:0"><span class="alert-icon">⚠</span><div>*) diukur langsung di titik penaatan · **) jika mengolah air limbah kakus · ***) jika pengolahan dengan klorinasi.</div></div>
 </div>
 
 <!-- ═══ TAB 4: OPERASI ═══ -->
@@ -415,7 +389,7 @@ input,select{font-family:inherit}
   <div class="sh">
     <span class="sh-tag">SOP Operasional</span>
     <h2>Operasi & pemeliharaan IPAL</h2>
-    <p>Panduan checklist harian, mingguan, bulanan, triwulanan, tahunan, dan start-up. Centang setiap item untuk memantau kelengkapan tugas operator.</p>
+    <p>Checklist harian, mingguan, bulanan, triwulanan, tahunan, dan prosedur start-up. Centang untuk memantau kelengkapan tugas operator.</p>
   </div>
   <div class="cl-tabs">
     <button class="cl-tab active" onclick="showCL('harian',this)">📅 Harian</button>
@@ -432,27 +406,20 @@ input,select{font-family:inherit}
     <tbody>
       <tr><td><span class="freq fD">Harian</span></td><td>Kuras lemak grease trap</td><td>Grease trap</td><td>15 menit</td></tr>
       <tr><td><span class="freq fD">Harian</span></td><td>Cek & catat DO reaktor aerob</td><td>MBBR aerob</td><td>5 menit</td></tr>
-      <tr><td><span class="freq fD">Harian</span></td><td>Cek kondisi blower (suhu, getaran)</td><td>Ruang blower</td><td>5 menit</td></tr>
+      <tr><td><span class="freq fD">Harian</span></td><td>Cek kondisi blower</td><td>Ruang blower</td><td>5 menit</td></tr>
       <tr><td><span class="freq fD">Harian</span></td><td>Cek volume NaOCl tangki dosing</td><td>CCT</td><td>3 menit</td></tr>
-      <tr><td><span class="freq fD">Harian</span></td><td>Ukur sisa klorin effluent (DPD test)</td><td>Bak effluent</td><td>5 menit</td></tr>
-      <tr><td><span class="freq fD">Harian</span></td><td>Visual check warna & bau effluent</td><td>Bak effluent</td><td>3 menit</td></tr>
+      <tr><td><span class="freq fD">Harian</span></td><td>Ukur sisa klorin effluent</td><td>Bak effluent</td><td>5 menit</td></tr>
       <tr><td><span class="freq fD">Harian</span></td><td>Isi logbook harian IPAL</td><td>Semua unit</td><td>5 menit</td></tr>
       <tr><td><span class="freq fW">Mingguan</span></td><td>Bersihkan screen inlet</td><td>Grease trap</td><td>20 menit</td></tr>
-      <tr><td><span class="freq fW">Mingguan</span></td><td>Periksa & bersihkan filter udara blower</td><td>Blower</td><td>15 menit</td></tr>
       <tr><td><span class="freq fW">Mingguan</span></td><td>Inspeksi level lumpur clarifier</td><td>Clarifier</td><td>15 menit</td></tr>
-      <tr><td><span class="freq fW">Mingguan</span></td><td>Inspeksi pipa, flange, sambungan</td><td>Semua unit</td><td>20 menit</td></tr>
+      <tr><td><span class="freq fW">Mingguan</span></td><td>Inspeksi pipa dan sambungan</td><td>Semua unit</td><td>20 menit</td></tr>
       <tr><td><span class="freq fM">Bulanan</span></td><td>Backwash diffuser fine bubble</td><td>MBBR aerob</td><td>20 menit</td></tr>
       <tr><td><span class="freq fM">Bulanan</span></td><td>Kalibrasi DO meter dan pH meter</td><td>Instrumen</td><td>30 menit</td></tr>
-      <tr><td><span class="freq fM">Bulanan</span></td><td>Pelumasan bearing pompa & blower</td><td>Pompa, blower</td><td>30 menit</td></tr>
-      <tr><td><span class="freq fM">Bulanan</span></td><td>Kirim sampel ke laboratorium terakreditasi</td><td>Bak effluent</td><td>1 jam</td></tr>
-      <tr><td><span class="freq fM">Bulanan</span></td><td>Bersihkan menyeluruh grease trap</td><td>Grease trap</td><td>45 menit</td></tr>
+      <tr><td><span class="freq fM">Bulanan</span></td><td>Kirim sampel ke laboratorium KAN</td><td>Bak effluent</td><td>1 jam</td></tr>
       <tr><td><span class="freq fQ">Triwulan</span></td><td>Pemantauan baku mutu resmi di titik penaatan</td><td>Bak effluent</td><td>2 jam</td></tr>
-      <tr><td><span class="freq fQ">Triwulan</span></td><td>Penyusunan & pelaporan ke DLH Kota Tasikmalaya</td><td>Administrasi</td><td>3 jam</td></tr>
-      <tr><td><span class="freq fQ">Triwulan</span></td><td>Inspeksi media MBBR: jumlah & kondisi</td><td>MBBR</td><td>1 jam</td></tr>
-      <tr><td><span class="freq fQ">Triwulan</span></td><td>Kalibrasi dosing pump klorin</td><td>CCT</td><td>30 menit</td></tr>
-      <tr><td><span class="freq fY">Tahunan</span></td><td>Pembuangan excess sludge dari clarifier</td><td>Clarifier</td><td>1 hari</td></tr>
-      <tr><td><span class="freq fY">Tahunan</span></td><td>Penggantian membran diffuser fine bubble</td><td>MBBR aerob</td><td>4 jam</td></tr>
-      <tr><td><span class="freq fY">Tahunan</span></td><td>Overhaul pompa submersible & blower</td><td>Pompa, blower</td><td>1 hari</td></tr>
+      <tr><td><span class="freq fQ">Triwulan</span></td><td>Pelaporan ke DLH Kota Tasikmalaya via SILH</td><td>Administrasi</td><td>3 jam</td></tr>
+      <tr><td><span class="freq fY">Tahunan</span></td><td>Pembuangan excess sludge</td><td>Clarifier</td><td>1 hari</td></tr>
+      <tr><td><span class="freq fY">Tahunan</span></td><td>Overhaul pompa & blower</td><td>Pompa, blower</td><td>1 hari</td></tr>
       <tr><td><span class="freq fY">Tahunan</span></td><td>Audit teknis IPAL menyeluruh</td><td>Semua unit</td><td>2 hari</td></tr>
     </tbody>
   </table></div>
@@ -463,138 +430,17 @@ input,select{font-family:inherit}
   <div class="sh">
     <span class="sh-tag">Panduan Masalah</span>
     <h2>Troubleshooting — panduan pemecahan masalah</h2>
-    <p>12 masalah operasional paling umum. Klik setiap item untuk melihat penyebab, tindakan korektif, dan pencegahan.</p>
+    <p>12 masalah operasional paling umum. Klik setiap item untuk penyebab, tindakan korektif, dan pencegahan.</p>
   </div>
   <div class="ts-acc" id="tsAccordion"></div>
 </div>
 
-<!-- ═══ TAB 6: PERBANDINGAN ═══ -->
-<div id="tab-cmp" class="tab-pane">
-  <div class="sh">
-    <span class="sh-tag">Analisis Teknologi</span>
-    <h2>Perbandingan MBBR vs biofilter konvensional</h2>
-    <p>Evaluasi komprehensif dua teknologi pengolahan biologis untuk membantu perencana mengambil keputusan yang tepat.</p>
-  </div>
-  <div class="cmp-grid">
-    <div class="tech-card rec">
-      <div class="tech-hdr">
-        <span class="tech-tag" style="background:var(--accent-light);color:var(--accent)">★ DIREKOMENDASIKAN — Kepmen 2760/2025</span>
-        <h3>MBBR</h3><p>Moving Bed Biofilm Reactor — media plastik bergerak bebas dalam reaktor penuh air</p>
-      </div>
-      <div class="tech-body">
-        <div class="tech-pros"><h5>Keunggulan</h5>
-          <div class="tech-li">Direkomendasikan Kepmen LH No. 2760/2025 — standar resmi</div>
-          <div class="tech-li">Volume reaktor lebih kecil, hemat lahan 30–35%</div>
-          <div class="tech-li">Efisiensi BOD removal 90–95%</div>
-          <div class="tech-li">Risiko clogging sangat rendah (media bergerak)</div>
-          <div class="tech-li">Startup lebih cepat: 2–4 minggu</div>
-          <div class="tech-li">Andal terhadap shock load dan fluktuasi beban</div>
-          <div class="tech-li">Umur media 10–15 tahun</div>
-        </div>
-        <div class="tech-cons"><h5>Keterbatasan</h5>
-          <div class="tech-li">Biaya investasi awal lebih tinggi</div>
-          <div class="tech-li">Memerlukan operator terlatih</div>
-          <div class="tech-li">Konsumsi listrik lebih tinggi</div>
-        </div>
-      </div>
-    </div>
-    <div class="tech-card">
-      <div class="tech-hdr">
-        <span class="tech-tag" style="background:var(--amber-light);color:var(--amber)">Alternatif — perlu persetujuan DLH</span>
-        <h3>Biofilter Konvensional</h3><p>Fixed bed biofilter — media tetap, biofilm tumbuh pada permukaan media diam</p>
-      </div>
-      <div class="tech-body">
-        <div class="tech-pros"><h5>Keunggulan</h5>
-          <div class="tech-li">Biaya investasi lebih rendah</div>
-          <div class="tech-li">Operasi lebih sederhana</div>
-          <div class="tech-li">Konsumsi listrik lebih hemat</div>
-        </div>
-        <div class="tech-cons"><h5>Keterbatasan</h5>
-          <div class="tech-li">Tidak secara eksplisit diatur dalam Kepmen 2760/2025</div>
-          <div class="tech-li">Volume reaktor 35–50% lebih besar</div>
-          <div class="tech-li">Efisiensi BOD removal lebih rendah (80–90%)</div>
-          <div class="tech-li">Risiko clogging tinggi — perlu backwash rutin</div>
-          <div class="tech-li">Startup lebih lama: 3–6 minggu</div>
-          <div class="tech-li">Umur media lebih pendek (5–10 tahun)</div>
-        </div>
-      </div>
-    </div>
-  </div>
-  <div class="cmp-tbl-wrap"><table class="cmp-tbl">
-    <thead><tr><th>Aspek</th><th>MBBR</th><th>Biofilter Konvensional</th><th>Unggul</th></tr></thead>
-    <tbody>
-      <tr><td>Dasar regulasi</td><td>Wajib (Kepmen 2760/2025)</td><td>Tidak disebutkan eksplisit</td><td><span class="wn wM">MBBR</span></td></tr>
-      <tr><td>Volume reaktor total</td><td>~29 m³</td><td>~39 m³ (+35%)</td><td><span class="wn wM">MBBR</span></td></tr>
-      <tr><td>Kebutuhan lahan</td><td>~60 m²</td><td>~80 m²</td><td><span class="wn wM">MBBR</span></td></tr>
-      <tr><td>Efisiensi BOD removal</td><td>90–95%</td><td>80–90%</td><td><span class="wn wM">MBBR</span></td></tr>
-      <tr><td>Efisiensi COD removal</td><td>88–93%</td><td>78–88%</td><td><span class="wn wM">MBBR</span></td></tr>
-      <tr><td>Risiko clogging</td><td>Sangat rendah</td><td>Tinggi</td><td><span class="wn wM">MBBR</span></td></tr>
-      <tr><td>Ketahanan shock load</td><td>Sangat tinggi</td><td>Sedang</td><td><span class="wn wM">MBBR</span></td></tr>
-      <tr><td>Kemudahan operasi</td><td>Perlu operator terlatih</td><td>Relatif sederhana</td><td><span class="wn wB">Biofilter</span></td></tr>
-      <tr><td>Periode startup</td><td>2–4 minggu</td><td>3–6 minggu</td><td><span class="wn wM">MBBR</span></td></tr>
-      <tr><td>Umur teknis media</td><td>10–15 tahun</td><td>5–10 tahun</td><td><span class="wn wM">MBBR</span></td></tr>
-      <tr><td>Kepatuhan baku mutu</td><td>Sangat andal</td><td>Cukup andal</td><td><span class="wn wM">MBBR</span></td></tr>
-    </tbody>
-  </table></div>
-  <div class="alert alert-ok" style="margin-top:14px"><span class="alert-icon">✅</span><div><strong>Rekomendasi:</strong> Gunakan <strong>MBBR</strong> sebagai teknologi utama sesuai Kepmen 2760/2025. Biofilter hanya dipertimbangkan jika ada keterbatasan biaya sangat ketat, lahan mencukupi, dan disetujui DLH Kota Tasikmalaya.</div></div>
-</div>
-
-<!-- ═══ TAB 7: REGULASI ═══ -->
-<div id="tab-reg" class="tab-pane">
-  <div class="sh">
-    <span class="sh-tag">Dasar Hukum</span>
-    <h2>Regulasi yang mengatur IPAL SPPG</h2>
-    <p>Seluruh perencanaan, pembangunan, dan operasional IPAL SPPG mengacu pada peraturan perundang-undangan berikut.</p>
-  </div>
-  <div class="reg-card pri">
-    <div class="reg-icon">📋</div>
-    <div>
-      <div class="reg-num">REGULASI UTAMA — Wajib diacu</div>
-      <div class="reg-title">Kepmen LH/BPLH No. 2760 Tahun 2025 tentang Baku Mutu dan Standar Teknologi Pengolahan Air Limbah Domestik serta Pengelolaan Sampah dari Usaha dan/atau Kegiatan SPPG</div>
-      <div class="reg-item">Ditetapkan 31 Oktober 2025, ditandatangani Menteri Hanif Faisol Nurofiq</div>
-      <div class="reg-item">Diktum KESATU: Mewajibkan seluruh SPPG mengelola air limbah sebelum dibuang ke drainase, badan air, atau irigasi</div>
-      <div class="reg-item">Diktum KELIMA: Pengolahan wajib memenuhi baku mutu (Lampiran I) dan standar teknologi MBBR (Lampiran II)</div>
-      <div class="reg-item">Lampiran II: Tabel dimensi standar untuk kapasitas 1.000–5.000 porsi/hari, persyaratan media MBBR min. 550 m²/m³</div>
-      <div class="reg-item">Diktum KEEMPAT BELAS: Pemantauan titik penaatan setiap 3 bulan + pelaporan ke DLH Kota Tasikmalaya via SILH</div>
-    </div>
-  </div>
-  <div class="reg-card">
-    <div class="reg-icon">⚖️</div>
-    <div>
-      <div class="reg-num">PP No. 22 Tahun 2021</div>
-      <div class="reg-title">Penyelenggaraan Perlindungan dan Pengelolaan Lingkungan Hidup</div>
-      <div class="reg-item">Pasal 132 ayat (1): Dasar kewenangan Menteri menetapkan baku mutu air limbah</div>
-      <div class="reg-item">Mengatur perizinan dan persetujuan lingkungan yang memuat persyaratan pengelolaan air limbah</div>
-      <div class="reg-item">Sanksi administratif bertingkat: teguran → paksaan pemerintah → pembekuan → pencabutan izin</div>
-    </div>
-  </div>
-  <div class="reg-card">
-    <div class="reg-icon">🗂️</div>
-    <div>
-      <div class="reg-num">UU No. 32 Tahun 2009</div>
-      <div class="reg-title">Perlindungan dan Pengelolaan Lingkungan Hidup</div>
-      <div class="reg-item">Pasal 20: Dilarang membuang limbah ke lingkungan tanpa memenuhi baku mutu</div>
-      <div class="reg-item">Pasal 80: Sanksi administratif — teguran, paksaan, pembekuan, hingga pencabutan izin</div>
-      <div class="reg-item">Pasal 103: Pidana penjara 1–3 tahun dan/atau denda Rp 1–3 miliar bagi pelanggar baku mutu</div>
-    </div>
-  </div>
-  <div class="reg-card">
-    <div class="reg-icon">📐</div>
-    <div>
-      <div class="reg-num">SNI 6989 Seri — BSN</div>
-      <div class="reg-title">Metode Pengujian Kualitas Air</div>
-      <div class="reg-item">SNI 6989.72: Metode uji BOD₅ · SNI 6989.2: Metode uji COD · SNI 6989.3: Metode uji TSS</div>
-      <div class="reg-item">SNI 6989.10: Minyak dan lemak · SNI 6989.23: Fecal coliform · SNI 6989.30: Amoniak</div>
-    </div>
-  </div>
-</div>
-
-<!-- ═══ TAB 8: GLOSARIUM ═══ -->
+<!-- ═══ TAB 6: GLOSARIUM ═══ -->
 <div id="tab-gls" class="tab-pane">
   <div class="sh">
     <span class="sh-tag">Referensi</span>
     <h2>Glosarium istilah teknis IPAL</h2>
-    <p>Definisi 40+ istilah teknis dalam pedoman ini. Gunakan kotak pencarian untuk menemukan istilah dengan cepat.</p>
+    <p>Definisi 45+ istilah teknis dalam pedoman ini. Gunakan kotak pencarian untuk menemukan istilah dengan cepat.</p>
   </div>
   <input type="text" class="gloss-search" placeholder="Cari istilah... (contoh: MBBR, BOD, biofilm)" oninput="cariGloss(this.value)">
   <div id="glossContainer"></div>
@@ -602,101 +448,212 @@ input,select{font-family:inherit}
 
 </div><!-- /main -->
 
-<!-- FOOTER -->
+<!-- ══ FOOTER ══ -->
 <div class="footer">
   <div class="footer-in">
     <div class="footer-left">
       <strong>🏛️ Dinas Lingkungan Hidup Kota Tasikmalaya</strong>
-      <p>Pemerintah Kota Tasikmalaya — Provinsi Jawa Barat<br>
-      Pedoman Teknis IPAL Dapur SPPG Program Makan Bergizi Gratis<br>
-      Berdasarkan Kepmen LH/BPLH No. 2760 Tahun 2025</p>
+      <p>Pedoman Teknis IPAL Dapur SPPG Program Makan Bergizi Gratis<br>
+      Berdasarkan Kepmen LH/BPLH No. 2760 Tahun 2025<br>
+      Dikembangkan oleh: Jajang Budi Jamahsari</p>
     </div>
     <div class="footer-right">
       <strong>Informasi Teknis</strong>
       Teknologi: MBBR<br>
-      Kapasitas: 2.000 porsi/hari<br>
-      Debit desain: 20 m³/hari<br>
-      Versi 1.0 — 2026
+      Kepmen LH No. 2760/2025<br>
+      Versi 1.4 — 2026
     </div>
   </div>
   <div class="footer-divider">
-    Dokumen ini bersifat panduan teknis — desain final wajib diverifikasi oleh insinyur teknik lingkungan berlisensi dan disesuaikan kondisi lapangan aktual &nbsp;·&nbsp; Dinas Lingkungan Hidup Kota Tasikmalaya &nbsp;·&nbsp; 2025
+    Dokumen ini bersifat panduan teknis — desain final wajib diverifikasi insinyur teknik lingkungan berlisensi &nbsp;·&nbsp; Dinas Lingkungan Hidup Kota Tasikmalaya &nbsp;·&nbsp; 2026
   </div>
 </div>
 
 <script>
-/* ══ DATA UNITS ══ */
-const UNITS=[
-{num:"①",label:"Grease trap",sub:"Pemisah minyak & lemak — pre-treatment wajib",cat:"Pre-treatment",catColor:"#8B5E00",catBg:"#FDF3DC",specs:["V = 2,0 m³","HRT = 2,4 jam","2 sekat baffle"],numBg:"#FDF3DC",numColor:"#8B5E00",
-dim:[["Panjang (P)","2,0 m"],["Lebar (L)","0,85 m"],["Kedalaman efektif","1,2 m"],["Freeboard","0,3 m"],["Kedalaman total","1,5 m"],["Volume","2,0 m³"],["HRT","2,4 jam"],["Jumlah sekat","2 buah"]],
-alat:[["Manhole cover kedap udara","Besi tuang / GRP, beban ≥ 250 kg"],["Pipa inlet submerged","PVC Sch.40 Ø 4 inci"],["Pipa outlet submerged","PVC Sch.40 Ø 4 inci"],["Sekat baffle tegak lurus","Beton / HDPE plate"],["Screen kasar inlet","SS 316, lubang ≤ 10 mm"],["Alat kuras lemak manual","Pengait / scoop, ember tertutup"]],
+/* ══════════════════════════════════════════════
+   KALKULASI KAPASITAS
+══════════════════════════════════════════════ */
+function kalkulasiKap(porsi){
+  const kar = porsi<=1000?10:porsi<=2000?15:20;
+  const Qd  = porsi*7.5/1000;
+  const Qk  = kar*20/1000;
+  const Qt  = Qd+Qk;
+  const Qsf = Qt*0.10;
+  const Qdes= Math.ceil((Qt+Qsf)/5)*5;
+  const Qjam= Qdes/24;
+  // volume tiap unit (proporsional standar Kepmen)
+  const vGT  = parseFloat((Qdes*0.10).toFixed(1));
+  const vEQ  = parseFloat((Qdes*0.30).toFixed(1));
+  const vAN  = parseFloat((Qdes*0.25).toFixed(1));
+  const vAE  = parseFloat((Qdes*0.60).toFixed(1));
+  const vCL  = parseFloat((Qdes*0.15).toFixed(1));
+  const vCCT = parseFloat((Qdes*0.025).toFixed(2));
+  const vEFF = 0.1;
+  const sc   = Qdes/10;
+  // dimensi skala (P dan L proporsional terhadap volume)
+  function dim(p,l,h,ht,v){
+    const f=Math.pow(v/( (p*l*h)||1 ),1/3);
+    return {
+      p:(p*f).toFixed(1),
+      l:(l*f).toFixed(2),
+      h:h.toFixed(1),
+      ht:ht.toFixed(1),
+      v:v
+    };
+  }
+  return {
+    porsi,kar,Qd,Qk,Qt,Qsf,Qdes,Qjam,
+    units:{
+      GT : {v:vGT, p:(1.5*Math.pow(vGT/1.8,1/3)).toFixed(1), l:(0.8*Math.pow(vGT/1.8,1/3)).toFixed(2), h:'1,2', ht:'1,5'},
+      EQ : {v:vEQ, p:(2.2*Math.pow(vEQ/5,1/3)).toFixed(1),  l:(1.5*Math.pow(vEQ/5,1/3)).toFixed(2), h:'1,5', ht:'1,8'},
+      AN : {v:vAN, p:(2.0*Math.pow(vAN/4.5,1/3)).toFixed(1),l:(1.5*Math.pow(vAN/4.5,1/3)).toFixed(2),h:'1,5', ht:'1,8'},
+      AE : {v:vAE, p:(3.0*Math.pow(vAE/12,1/3)).toFixed(1), l:(2.0*Math.pow(vAE/12,1/3)).toFixed(2), h:'2,0', ht:'2,3'},
+      CL : {v:vCL, p:'Ø'+Math.max(1.0,(Math.sqrt(vCL/(Math.PI/4*2.5))).toFixed(1))+'m', l:'—', h:'2,5', ht:'3,0'},
+      CCT: {v:vCCT,p:'1,0', l:'0,6', h:'0,8', ht:'1,0'},
+      EFF: {v:vEFF,p:'0,6', l:'0,5', h:'0,3', ht:'0,5'}
+    }
+  };
+}
+
+/* ══════════════════════════════════════════════
+   DATA UNIT (STATIS — dimensi di-override saat render)
+══════════════════════════════════════════════ */
+const UNIT_DEFS=[
+{key:'GT',num:"①",label:"Grease trap",sub:"Pemisah minyak & lemak — pre-treatment wajib",cat:"Pre-treatment",catColor:"#8B5E00",catBg:"#FDF3DC",numBg:"#FDF3DC",numColor:"#8B5E00",
+alat:[["Manhole cover kedap udara","Besi tuang / GRP, beban ≥ 250 kg"],["Pipa inlet submerged","PVC Sch.40 Ø 4 inci, di bawah muka air"],["Pipa outlet submerged","PVC Sch.40 Ø 4 inci"],["Sekat baffle tegak lurus","Beton / HDPE plate"],["Screen kasar inlet","SS 316, lubang ≤ 10 mm"],["Alat kuras lemak manual","Pengait / scoop, ember tertutup"]],
 bahan:[["Bak","Beton K-225 tebal 15 cm atau HDPE prefab"],["Pelapis dalam","Epoxy anti-korosi 2 lapis ≥ 250 µm"],["Pipa","PVC AW / Schedule 40"],["Sealant","Bitumen / epoxy waterproof"]],
-input:["Air limbah dapur mentah (campuran cucian, sisa masak)","Minyak & lemak 200–400 mg/L (konsentrasi sangat tinggi)","TSS tinggi dari sisa makanan dan partikel"],
+input:["Air limbah dapur mentah (cucian, sisa masak)","Minyak & lemak 200–400 mg/L (sangat tinggi)","TSS tinggi dari sisa makanan dan partikel"],
 proses:["Aliran masuk via pipa inlet submerged — meminimalkan turbulensi","Minyak/lemak mengapung ke permukaan (densitas < 1 g/cm³)","Padatan kasar mengendap ke dasar bak","Sekat baffle cegah short-circuit aliran","Air mengalir di bawah sekat menuju outlet submerged"],
 output:["Minyak & lemak turun 75–80% (sisa < 50 mg/L)","Lapisan lemak dikuras manual setiap hari","Endapan dasar dikuras setiap minggu"],
-warn:"Wajib dibersihkan setiap hari sebelum operasi dimulai. Jika terlewat, lemak terbawa ke reaktor MBBR, melapisi media, dan biofilm mati.",arrow:"Air pre-treated → Ekualisasi"},
+warn:"Wajib dibersihkan setiap hari sebelum operasi. Jika terlewat, lemak terbawa ke reaktor MBBR dan biofilm mati.",
+arrow:"Air pre-treated → Ekualisasi"},
 
-{num:"②",label:"Bak ekualisasi",sub:"Penyeragaman debit dan konsentrasi",cat:"Pre-treatment",catColor:"#8B5E00",catBg:"#FDF3DC",specs:["V = 6,0 m³","HRT = 7,2 jam","Pompa otomatis"],numBg:"#FDF3DC",numColor:"#8B5E00",
-dim:[["Panjang (P)","2,5 m"],["Lebar (L)","1,6 m"],["Kedalaman efektif","1,5 m"],["Freeboard","0,3 m"],["Kedalaman total","1,8 m"],["Volume","6,0 m³"],["HRT","7,2 jam"],["Kapasitas pompa","1,5–2,0 m³/jam"]],
-alat:[["Pompa submersible 2 unit","1 operasi + 1 cadangan, head ≥ 6 m, SS 316"],["Level switch / float valve","Otomatisasi on/off pompa"],["Blower coarse bubble (opsional)","Mencegah endapan dan bau septik"],["Pipa overflow","PVC Ø 4 inci → bak darurat"],["Panel kontrol pompa","Auto/Manual + alarm level tinggi"],["Manhole cover","Akses inspeksi"]],
+{key:'EQ',num:"②",label:"Bak ekualisasi",sub:"Penyeragaman debit dan konsentrasi",cat:"Pre-treatment",catColor:"#8B5E00",catBg:"#FDF3DC",numBg:"#FDF3DC",numColor:"#8B5E00",
+alat:[["Pompa submersible 2 unit","1 operasi + 1 cadangan, head ≥ 6 m, SS 316"],["Level switch / float valve","Otomatisasi on/off pompa"],["Blower coarse bubble (opsional)","Mencegah endapan dan bau septik"],["Pipa overflow","PVC Ø 4 inci → bak darurat"],["Panel kontrol pompa","Auto/Manual + alarm level tinggi"]],
 bahan:[["Bak","Beton K-225 atau tangki HDPE prefab"],["Pelapis dalam","Epoxy coating 2 lapis"],["Pipa distribusi","PVC AW Ø 3–4 inci"],["Kabel pompa","NYY 3×2,5 mm² waterproof"]],
-input:["Air dari grease trap, kandungan lemak berkurang","Debit bervariasi pagi–siang (peak flow)","BOD fluktuatif 300–600 mg/L"],
-proses:["Air limbah ditampung dan diakumulasi dalam bak","Pompa mengalirkan ke MBBR dengan debit konstan 0,83 m³/jam","Level switch atur on/off pompa otomatis","Buffer volume = 30% debit harian (7,2 jam)"],
-output:["Debit stabil ke MBBR: 0,83 m³/jam","Konsentrasi BOD lebih homogen (variasi ±20%)","Shock load ke bioreaktor diminimalkan"],
-info:"Ekualisasi melindungi biofilm MBBR dari lonjakan beban organik pagi hari yang dapat membunuh biomassa.",arrow:"Debit stabil 0,83 m³/jam → MBBR Anaerob"},
+input:["Air dari grease trap, lemak sudah berkurang","Debit bervariasi pagi–siang (peak flow)","BOD fluktuatif 300–600 mg/L"],
+proses:["Air limbah ditampung dan diakumulasi dalam bak","Pompa mengalirkan ke MBBR dengan debit konstan","Level switch atur on/off pompa otomatis","Buffer volume = 30% debit harian"],
+output:["Debit stabil dan konstan ke MBBR","Konsentrasi BOD lebih homogen (variasi ±20%)","Shock load ke bioreaktor diminimalkan"],
+info:"Ekualisasi melindungi biofilm MBBR dari lonjakan beban organik yang dapat membunuh biomassa.",
+arrow:"Debit stabil → MBBR Anaerob"},
 
-{num:"③",label:"MBBR anaerob",sub:"Degradasi awal BOD dan denitrifikasi",cat:"Pengolahan biologis",catColor:"#1A3A5C",catBg:"#EAF0F8",specs:["V = 5,0 m³","HRT = 6,0 jam","Media 550 m²/m³"],numBg:"#EAF0F8",numColor:"#1A3A5C",
-dim:[["Panjang (P)","2,0 m"],["Lebar (L)","1,67 m"],["Kedalaman efektif","1,5 m"],["Freeboard","0,3 m"],["Kedalaman total","1,8 m"],["Volume reaktor","5,0 m³"],["HRT","6,0 jam"],["Luas permukaan media","≥ 550 m²/m³"],["Fill factor","35% = 1,75 m³"],["Luas biofilm","≈ 962 m²"]],
-alat:[["Media MBBR HDPE K5","Ø 25 mm, luas ≥ 550 m²/m³, densitas < 1 g/cm³"],["Slow mixer mekanis","Motor 0,25–0,5 kW, 10–30 rpm, SS 316"],["Screen penahan media","SS 316, lubang 15 mm di outlet"],["Pipa inlet/outlet submerged","PVC Ø 3 inci"],["Sensor suhu (opsional)","Target operasi 25–35°C"],["Manhole akses min. 2 bh","Inspeksi dan sampling"]],
-bahan:[["Media MBBR","HDPE virgin grade UV-stabilized, 1,75 m³"],["Bak","Beton K-225 + epoxy coating"],["Pipa","PVC Sch.40"],["Sekat kompartemen","Beton / HDPE plate berlubang di bawah"]],
-input:["Debit stabil 0,83 m³/jam dari ekualisasi","BOD masuk ±300–600 mg/L","COD masuk ±700–1.500 mg/L","Kondisi anaerob — tidak ada oksigen"],
-proses:["Bakteri anaerob di biofilm mendegradasi senyawa organik kompleks","Hidrolisis: protein → asam amino, lipid → asam lemak","Asidogenesis: monomer → asam organik (asetat, propionat)","Denitrifikasi: NO₃⁻ + C-organik → N₂ gas + CO₂ + H₂O","Slow mixer jaga media bergerak, cegah dead zone"],
-output:["BOD turun 30–40% (sisa ±180–360 mg/L)","Gas N₂ terlepas ke atmosfer","Molekul organik lebih sederhana untuk tahap aerob"],
-info:"Tahap anaerob mempersiapkan substrat agar biofilm aerob bekerja lebih efisien — menghemat energi aerasi 20–30%.",arrow:"BOD turun ±35% → MBBR Aerob"},
+{key:'AN',num:"③",label:"Unit anaerob",sub:"Degradasi awal BOD dan denitrifikasi",cat:"Pengolahan biologis",catColor:"#1A3A5C",catBg:"#EAF0F8",numBg:"#EAF0F8",numColor:"#1A3A5C",
+alat:[["Media MBBR HDPE K5","Ø 25 mm, luas ≥ 550 m²/m³, densitas < 1 g/cm³"],["Slow mixer mekanis","Motor 0,25–0,5 kW, 10–30 rpm, SS 316"],["Screen penahan media di outlet","SS 316, lubang 15 mm"],["Pipa inlet/outlet submerged","PVC Ø 3 inci"],["Manhole akses min. 2 buah","Inspeksi dan sampling"]],
+bahan:[["Media MBBR","HDPE virgin grade UV-stabilized"],["Bak","Beton K-225 + epoxy coating"],["Pipa","PVC Sch.40"]],
+input:["Debit stabil dari ekualisasi","BOD masuk ±300–600 mg/L","COD masuk ±700–1.500 mg/L","Kondisi anaerob — tidak ada oksigen"],
+proses:["Bakteri anaerob di biofilm mendegradasi senyawa organik kompleks","Hidrolisis: protein → asam amino, lipid → asam lemak","Denitrifikasi: NO₃⁻ + C-organik → N₂ gas","Slow mixer jaga media bergerak, cegah dead zone"],
+output:["BOD turun 30–40%","Gas N₂ terlepas ke atmosfer","Molekul organik lebih sederhana untuk tahap aerob"],
+info:"Tahap anaerob mempersiapkan substrat agar biofilm aerob bekerja lebih efisien dan hemat energi.",
+arrow:"BOD turun ±35% → MBBR Aerob"},
 
-{num:"④",label:"MBBR aerob",sub:"Degradasi BOD/COD utama dan nitrifikasi",cat:"Pengolahan biologis",catColor:"#1A3A5C",catBg:"#EAF0F8",specs:["V = 12,0 m³","HRT = 14,4 jam","DO: 2–4 mg/L"],numBg:"#EAF0F8",numColor:"#1A3A5C",
-dim:[["Panjang (P)","3,0 m"],["Lebar (L)","2,0 m"],["Kedalaman efektif","2,0 m"],["Freeboard","0,3 m"],["Kedalaman total","2,3 m"],["Volume reaktor","12,0 m³"],["HRT","14,4 jam"],["DO target","2–4 mg/L"],["Fill factor","35% = 4,2 m³ media"],["Luas biofilm","≈ 2.310 m²"],["Daya blower","1,5 kW × 2 unit"],["Jumlah diffuser","12–16 buah"]],
-alat:[["Media MBBR HDPE K3/K5","Ø 25–45 mm, luas ≥ 550 m²/m³, volume 4,2 m³"],["Blower 2 unit (1 op+1 cad)","1,5 kW tiap unit, IP55, silencer & check valve"],["Fine bubble diffuser 12–16 bh","EPDM rubber membrane, gelembung < 2 mm"],["Pipa manifold udara","PVC AW Ø 2 inci + lateral Ø 1 inci"],["DO meter online","Elektroda DO, display, alarm DO < 1 mg/L"],["Screen anti-lolos media","SS 316, lubang 15–20 mm di outlet"]],
-bahan:[["Media MBBR K3/K5","HDPE virgin grade, volume 4,2 m³"],["Diffuser membrane","EPDM self-cleaning, umur ≥ 5 tahun"],["Pipa udara","PVC AW Ø 2 inci + klamp SS 316"],["Bak","Beton K-225 + epoxy waterproof 2 lapis"]],
-input:["Air dari MBBR anaerob, BOD ±180–360 mg/L","COD ±450–975 mg/L","Molekul organik lebih sederhana","Oksigen dari aerasi, DO target 2–4 mg/L"],
-proses:["Fine bubble diffuser hasilkan gelembung < 2 mm yang naik dan gerakkan media MBBR","Biofilm aerobik (bakteri heterotrofik, Nitrosomonas, Nitrobacter) degradasi BOD & COD","Nitrifikasi: NH₄⁺ → NO₂⁻ → NO₃⁻ jika DO ≥ 2 mg/L","DO meter pantau oksigen, dapat atur blower otomatis","Beban: ~23 kg COD/hari, kebutuhan O₂ ≈ 34,5 kg/hari"],
-output:["BOD effluent ≤ 50 mg/L (removal ≥ 90%)","COD effluent ≤ 100 mg/L (removal ≥ 93%)","NH₄⁺ teroksidasi menjadi NO₃⁻ (nitrifikasi)","Air masih mengandung biomassa → perlu clarifier"],
-warn:"DO < 1 mg/L akibat blower mati atau diffuser tersumbat dapat membunuh biofilm aerob dalam 24–48 jam. Wajib pasang blower cadangan dan DO meter dengan alarm!",arrow:"BOD ≤ 50 mg/L, ada biomassa → Clarifier"},
+{key:'AE',num:"④",label:"MBBR aerob",sub:"Degradasi BOD/COD utama dan nitrifikasi",cat:"Pengolahan biologis",catColor:"#1A3A5C",catBg:"#EAF0F8",numBg:"#EAF0F8",numColor:"#1A3A5C",
+alat:[["Media MBBR HDPE K3/K5","Ø 25–45 mm, luas ≥ 550 m²/m³"],["Blower 2 unit (1 op+1 cad)","IP55, silencer & check valve"],["Fine bubble diffuser","EPDM rubber membrane, gelembung < 2 mm"],["Pipa manifold udara","PVC AW Ø 2 inci + lateral Ø 1 inci"],["DO meter online","Elektroda DO + display + alarm DO < 1 mg/L"],["Screen anti-lolos media di outlet","SS 316, lubang 15–20 mm"]],
+bahan:[["Media MBBR K3/K5","HDPE virgin grade, fill factor 35%"],["Diffuser membrane","EPDM self-cleaning, umur ≥ 5 tahun"],["Pipa udara","PVC AW Ø 2 inci + klamp SS 316"],["Bak","Beton K-225 + epoxy waterproof 2 lapis"]],
+input:["Air dari unit anaerob, BOD ±180–360 mg/L","COD ±450–975 mg/L","Oksigen dari aerasi, DO target 2–4 mg/L"],
+proses:["Fine bubble diffuser hasilkan gelembung < 2 mm yang gerakkan media MBBR","Biofilm aerobik degradasi BOD & COD (removal ≥ 90%)","Nitrifikasi: NH₄⁺ → NO₂⁻ → NO₃⁻ jika DO ≥ 2 mg/L","DO meter pantau oksigen, dapat atur blower otomatis"],
+output:["BOD effluent ≤ 50 mg/L (removal ≥ 90%)","COD effluent ≤ 100 mg/L (removal ≥ 93%)","NH₄⁺ teroksidasi menjadi NO₃⁻","Air masih mengandung biomassa → perlu clarifier"],
+warn:"DO < 1 mg/L akibat blower mati atau diffuser tersumbat dapat membunuh biofilm aerob dalam 24–48 jam. Wajib ada blower cadangan!",
+arrow:"BOD ≤ 50 mg/L, ada biomassa → Clarifier"},
 
-{num:"⑤",label:"Clarifier",sub:"Pemisahan lumpur dari air olahan secara gravitasi",cat:"Pemisahan",catColor:"#0A4A3A",catBg:"#E5F2EE",specs:["V = 3,0 m³","HRT = 3,6 jam","Ø 1,1 m"],numBg:"#E5F2EE",numColor:"#0A4A3A",
-dim:[["Diameter","Ø 1,1 m (silinder)"],["Zona settling","H = 2,0 m"],["Zona sludge","H = 0,5 m"],["Kedalaman total","3,0 m"],["Volume","3,0 m³"],["HRT","3,6 jam"],["SOR","≈ 2,1 m³/m²·jam"],["Slope dasar","1 : 10"],["Return sludge","20–30% dari Q influent"]],
-alat:[["Pipa center feed + deflector","PVC Ø 3 inci, deflector menyebar aliran ke bawah"],["Weir melingkar (pelimpah)","FRP atau SS 316, di tepi atas clarifier"],["Saluran effluent (launder)","PVC / FRP, tampung air dari weir"],["Pipa drain lumpur bawah","PVC Ø 3 inci + gate valve"],["Pipa return sludge","PVC Ø 2 inci, dari dasar ke inlet MBBR aerob"],["Sludge blanket detector","Optik atau manual untuk pantau level lumpur"]],
-bahan:[["Bak clarifier silinder","Beton K-225 atau FRP + epoxy coating dalam"],["Dasar bak bersudut 1:10","Cor beton untuk arahkan lumpur ke drain"],["Pipa & fitting bawah air","PVC Sch.40 + fitting SS 316"]],
+{key:'CL',num:"⑤",label:"Clarifier",sub:"Pemisahan lumpur dari air olahan secara gravitasi",cat:"Pemisahan",catColor:"#0A4A3A",catBg:"#E5F2EE",numBg:"#E5F2EE",numColor:"#0A4A3A",
+alat:[["Pipa center feed + deflector","PVC Ø 3 inci, menyebarkan aliran ke bawah"],["Weir melingkar (pelimpah)","FRP atau SS 316, di tepi atas clarifier"],["Saluran effluent (launder)","PVC / FRP"],["Pipa drain lumpur bawah","PVC Ø 3 inci + gate valve"],["Pipa return sludge","PVC Ø 2 inci, dari dasar ke inlet MBBR aerob"]],
+bahan:[["Bak clarifier silinder","Beton K-225 atau FRP + epoxy coating"],["Dasar bak bersudut 1:10","Untuk arahkan lumpur ke drain"],["Pipa & fitting bawah air","PVC Sch.40 + SS 316"]],
 input:["Air dari MBBR aerob, BOD ≤ 50 dan COD ≤ 100 mg/L","Biomassa tersuspensi (biofloc) MLSS 100–300 mg/L","TSS masih tinggi karena floc biologis"],
-proses:["Air masuk dari tengah via center feed, deflector sebarkan ke bawah","Floc mengendap ke dasar secara gravitasi (densitas floc > air)","Air bersih naik dan melimpah via weir melingkar ke launder","20–30% lumpur dikembalikan ke MBBR aerob (return sludge)","Excess sludge dikumpulkan untuk pembuangan berkala","SOR dijaga ≤ 4 m³/m²·jam agar floc tidak terbawa ke effluent"],
+proses:["Air masuk dari tengah via center feed, deflector sebarkan ke bawah","Floc mengendap ke dasar secara gravitasi","Air bersih naik dan melimpah via weir melingkar","20–30% lumpur dikembalikan ke MBBR aerob (return sludge)","SOR dijaga ≤ 4 m³/m²·jam agar floc tidak terbawa"],
 output:["Air supernatan jernih, TSS ≤ 30 mg/L → ke desinfeksi","Return sludge 20–30% kembali ke MBBR aerob","Excess sludge dikelola oleh jasa penyedot lumpur berizin"],
-info:"Return sludge kritis untuk menjaga MLSS di reaktor. Tanpa return sludge, efisiensi pengolahan turun drastis dalam 3–5 hari.",arrow:"Supernatan jernih TSS ≤ 30 mg/L → Desinfeksi CCT"},
+info:"Return sludge kritis untuk menjaga MLSS. Tanpa return sludge, efisiensi pengolahan turun drastis dalam 3–5 hari.",
+arrow:"Supernatan jernih TSS ≤ 30 mg/L → Desinfeksi CCT"},
 
-{num:"⑥",label:"Desinfeksi (CCT)",sub:"Inaktivasi bakteri patogen dengan klorinasi",cat:"Desinfeksi",catColor:"#0A4A3A",catBg:"#E5F2EE",specs:["V = 0,5 m³","HRT = 36 menit","Cl₂: 2–5 mg/L"],numBg:"#E5F2EE",numColor:"#0A4A3A",
-dim:[["Panjang total bak","1,0 m"],["Lebar bak","0,6 m"],["Kedalaman efektif","0,8 m"],["Volume","0,5 m³"],["HRT","36 menit (0,6 jam)"],["Desain aliran","Serpentine — 3 sekat berliku"],["Dosis klorin aktif","2–5 mg/L Cl₂ aktif"],["Target sisa klorin","0,2–1,0 mg/L di effluent"]],
-alat:[["Tangki larutan NaOCl (HDPE)","50–100 L + level indikator dan tutup kedap"],["Peristaltic dosing pump","Flow 0–5 L/jam, dapat diatur, head SS 316"],["Pipa injeksi klorin","PVC Ø ½ inci + check valve anti-siphon"],["Sekat serpentine 3 buah","Beton atau HDPE, aliran berliku kontak optimal"],["Residual chlorine analyzer","DPD colorimeter lapangan atau sensor online"]],
-bahan:[["Desinfektan pilihan 1","NaOCl (sodium hipoklorit) 10–12%, cair"],["Desinfektan pilihan 2","Ca(OCl)₂ (kaporit) 60–70%, granul"],["Bak CCT","Beton K-225 + epoxy (klorin korosif thd baja)"],["Pipa","PVC Sch.40 — jangan gunakan baja pada jalur klorin"]],
+{key:'CCT',num:"⑥",label:"Desinfeksi (CCT)",sub:"Inaktivasi bakteri patogen dengan klorinasi",cat:"Desinfeksi",catColor:"#0A4A3A",catBg:"#E5F2EE",numBg:"#E5F2EE",numColor:"#0A4A3A",
+alat:[["Tangki larutan NaOCl (HDPE)","50–100 L + level indikator"],["Peristaltic dosing pump","Flow 0–5 L/jam, dapat diatur"],["Pipa injeksi klorin","PVC Ø ½ inci + check valve anti-siphon"],["Sekat serpentine 3 buah","Aliran berliku — kontak klorin optimal"],["Residual chlorine analyzer","DPD colorimeter lapangan atau sensor online"]],
+bahan:[["Desinfektan","NaOCl 10–12% atau kaporit Ca(OCl)₂ 60–70%"],["Bak CCT","Beton K-225 + epoxy (klorin korosif thd baja)"],["Pipa","PVC Sch.40 — jangan gunakan baja pada jalur klorin"]],
 input:["Air supernatan dari clarifier, jernih","BOD & COD sudah memenuhi baku mutu","Fecal Coliform masih 10³–10⁵ MPN/100mL"],
-proses:["NaOCl diinjeksikan dosing pump ke inlet CCT","Air mengalir berliku melalui 3 sekat — kontak klorin optimal","HOCl menembus dinding sel bakteri dan inaktivasi enzim vital","36 menit + 2–5 mg/L Cl₂ → inaktivasi Fecal Coliform ≥ 99,99%","Sisa klorin 0,2–1,0 mg/L dipantau harian"],
-output:["Fecal Coliform ≤ 1.000 MPN/100mL (sesuai Kepmen 2760/2025)","Sisa klorin ≤ 1 mg/L","Air olahan aman secara mikrobiologis"],
-warn:"Kelebihan klorin (> 5 mg/L) dapat membentuk trihalometan (THM) karsinogenik dan sisa klorin melebihi baku mutu. Kalibrasi dosing pump setiap bulan!",arrow:"Air olahan baku mutu terpenuhi → Bak Effluent"},
+proses:["NaOCl diinjeksikan dosing pump ke inlet CCT","Air mengalir berliku melalui 3 sekat — kontak optimal","HOCl menembus dinding sel bakteri, inaktivasi enzim vital","36 menit + 2–5 mg/L Cl₂ → inaktivasi Fecal Coliform ≥ 99,99%","Sisa klorin 0,2–1,0 mg/L dipantau harian"],
+output:["Fecal Coliform ≤ 1.000 MPN/100mL","Sisa klorin ≤ 1 mg/L","Air olahan aman secara mikrobiologis"],
+warn:"Kelebihan klorin (> 5 mg/L) dapat membentuk trihalometan (THM) karsinogenik. Kalibrasi dosing pump setiap bulan!",
+arrow:"Air olahan baku mutu terpenuhi → Bak Effluent"},
 
-{num:"⑦",label:"Bak effluent",sub:"Titik penaatan resmi & pemantauan baku mutu",cat:"Titik penaatan",catColor:"#3A3835",catBg:"#F0EDE6",specs:["V = 0,1 m³","Sampling tiap 3 bln","Lab. KAN terakreditasi"],numBg:"#F0EDE6",numColor:"#3A3835",
-dim:[["Panjang (P)","0,6 m"],["Lebar (L)","0,5 m"],["Kedalaman","0,3 m"],["Volume","0,1 m³"],["Frekuensi sampling","Setiap 3 bulan (wajib)"],["Laboratorium","Terakreditasi KAN"],["Pelaporan","Ke DLH Kota Tasikmalaya via SILH"]],
-alat:[["Pipa outlet + flow meter","PVC Ø 4 inci + flow meter pencatat debit harian"],["Keran sampling SS 316","Untuk pengambilan sampel resmi sesuai SNI"],["Papan nama titik penaatan","Wajib terpasang sesuai kewajiban perizinan"],["Cooler box dengan es","Penyimpanan sampel 4°C selama pengiriman"],["Manhole berpengunci","Akses terbatas, hanya petugas berwenang"]],
-bahan:[["Bak","Beton K-225 atau HDPE, kedap air penuh"],["Pelapis dalam","Epoxy coating"],["Pipa outlet","PVC Sch.40 → saluran drainase / badan air sesuai izin"]],
-input:["Air olahan dari CCT, melewati 6 unit proses","BOD ≤ 50 · COD ≤ 100 · TSS ≤ 50 mg/L","Fecal Coliform ≤ 1.000 MPN/100mL · Sisa Cl₂ ≤ 1 mg/L","Minyak & Lemak ≤ 10 mg/L · Amoniak ≤ 20 mg/L · pH 6–9"],
+{key:'EFF',num:"⑦",label:"Bak effluent",sub:"Titik penaatan resmi & pemantauan baku mutu",cat:"Titik penaatan",catColor:"#3A3835",catBg:"#F0EDE6",numBg:"#F0EDE6",numColor:"#3A3835",
+alat:[["Pipa outlet + flow meter","PVC Ø 4 inci + flow meter pencatat debit"],["Keran sampling SS 316","Untuk pengambilan sampel resmi"],["Papan nama titik penaatan","Wajib terpasang sesuai perizinan"],["Cooler box dengan es","Penyimpanan sampel 4°C selama pengiriman"],["Manhole berpengunci","Akses terbatas, hanya petugas berwenang"]],
+bahan:[["Bak","Beton K-225 atau HDPE, kedap penuh"],["Pelapis dalam","Epoxy coating"],["Pipa outlet","PVC Sch.40 → drainase / badan air sesuai izin"]],
+input:["Air olahan dari CCT, melewati 6 unit proses","BOD ≤ 50 · COD ≤ 100 · TSS ≤ 50 mg/L","Fecal Coliform ≤ 1.000 MPN/100mL","Sisa Cl₂ ≤ 1 mg/L · Amoniak ≤ 20 mg/L · pH 6–9"],
 proses:["Air ditampung sebelum dibuang ke lingkungan","Grab sample diambil dari keran sampling SS 316","Sampel dikirim ke lab. KAN dalam ≤ 24 jam pada suhu 4°C","Hasil lab. dibandingkan baku mutu Kepmen 2760/2025","Laporan triwulanan ke DLH Kota Tasikmalaya via SILH"],
-output:["±20 m³/hari air olahan aman dibuang ke drainase / badan air / irigasi","Laporan pemantauan ke DLH Kota Tasikmalaya setiap 3 bulan","Dokumen kepatuhan lingkungan sebagai bukti pemenuhan Kepmen 2760/2025"],
-info:"Pelaporan adalah kewajiban hukum (Diktum XIV Kepmen 2760/2025). Ketidakpatuhan dapat dikenai sanksi administratif oleh DLH Kota Tasikmalaya.",arrow:null}
+output:["Air olahan aman dibuang ke drainase / badan air / irigasi","Laporan pemantauan ke DLH Kota Tasikmalaya setiap 3 bulan","Dokumen kepatuhan lingkungan (bukti pemenuhan Kepmen 2760/2025)"],
+info:"Pelaporan adalah kewajiban hukum (Diktum XIV Kepmen 2760/2025). Ketidakpatuhan dapat dikenai sanksi oleh DLH Kota Tasikmalaya.",
+arrow:null}
 ];
 
-/* ══ FLOW ══ */
-let activeIdx=-1;
-function buildFlow(){
+/* ══ KAPASITAS STATE ══ */
+let curKap=2000;
+let activeFlowIdx=-1;
+
+function setKap(porsi,btn){
+  curKap=porsi;
+  document.querySelectorAll('.kap-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  activeFlowIdx=-1;
+  renderKapInfo();
+  renderFlow();
+  document.getElementById('detailPanel').innerHTML='';
+}
+
+function renderKapInfo(){
+  const K=kalkulasiKap(curKap);
+  const klas=K.Qdes>50?'x > 50 m³/hari':K.Qdes>3?'3 < x ≤ 50 m³/hari':'x ≤ 3 m³/hari';
+  document.getElementById('kapInfo').innerHTML=`
+    <div class="kap-info-item"><span class="kap-info-val">${K.Qdes} m³/hari</span><span class="kap-info-lbl">Debit desain</span></div>
+    <div class="kap-info-item"><span class="kap-info-val">${K.Qjam.toFixed(2)} m³/jam</span><span class="kap-info-lbl">Debit per jam</span></div>
+    <div class="kap-info-item"><span class="kap-info-val">${K.kar} orang</span><span class="kap-info-lbl">Est. karyawan</span></div>
+    <div class="kap-info-item"><span class="kap-info-val">${(Object.values(K.units).reduce((a,u)=>a+u.v,0)).toFixed(1)} m³</span><span class="kap-info-lbl">Total volume reaktor</span></div>
+    <div class="kap-info-item"><span class="kap-info-val" style="font-size:13px">${klas}</span><span class="kap-info-lbl">Klasifikasi baku mutu</span></div>`;
+}
+
+function dimStr(K,key){
+  const u=K.units[key];
+  const hrtMap={GT:'2,4 jam',EQ:'7,2 jam',AN:'6,0 jam',AE:'14,4 jam',CL:'3,6 jam',CCT:'36 menit',EFF:'—'};
+  const rows=[
+    key==='CL'?['Diameter',u.p]:['Panjang (P)',u.p+' m'],
+    key==='CL'?null:['Lebar (L)',u.l+' m'],
+    ['Kedalaman efektif',u.h+' m'],
+    ['Kedalaman total',u.ht+' m'],
+    ['Volume',u.v.toFixed(2)+' m³'],
+    ['HRT',hrtMap[key]],
+  ].filter(Boolean);
+  // tambahan khas per unit
+  if(key==='GT')rows.push(['Jumlah sekat','2 buah']);
+  if(key==='AN'||key==='AE'){
+    const fillV=(u.v*0.35).toFixed(2);
+    const luas=(550*parseFloat(fillV)).toFixed(0);
+    rows.push(['Fill factor','35% = '+fillV+' m³'],['Luas permukaan media','≥ 550 m²/m³'],['Luas biofilm total','≈ '+luas+' m²']);
+  }
+  if(key==='AE'){
+    const kw=curKap<=1000?'1,0':curKap<=2000?'1,5':'2,2';
+    rows.push(['Daya blower',kw+' kW × 2 unit'],['Jumlah diffuser',(curKap<=1000?8:curKap<=2000?12:18)+' buah']);
+  }
+  if(key==='CCT')rows.push(['Dosis klorin','2–5 mg/L Cl₂ aktif'],['Desain aliran','Serpentine — 3 sekat']);
+  if(key==='EFF')rows.push(['Frekuensi sampling','Setiap 3 bulan (wajib)'],['Pelaporan','DLH Kota Tasikmalaya via SILH']);
+  return rows;
+}
+
+/* ══ RENDER FLOW ══ */
+function renderFlow(){
+  const K=kalkulasiKap(curKap);
   const g=document.getElementById('flowGrid');
-  UNITS.forEach((u,i)=>{
-    const nd=document.createElement('div');nd.className='flow-node';nd.id='node-'+i;
+  g.innerHTML='';
+  UNIT_DEFS.forEach((u,i)=>{
+    const uk=K.units[u.key];
+    const hrtMap={GT:'2,4 jam',EQ:'7,2 jam',AN:'6,0 jam',AE:'14,4 jam',CL:'3,6 jam',CCT:'36 menit',EFF:'—'};
+    const specs=[
+      `V = ${uk.v.toFixed(1)} m³`,
+      `HRT = ${hrtMap[u.key]}`,
+    ];
+    if(u.key==='AE') specs.push('DO: 2–4 mg/L');
+    if(u.key==='AN'||u.key==='AE') specs.push('Media ≥ 550 m²/m³');
+    if(u.key==='CCT') specs.push('Cl₂: 2–5 mg/L');
+    if(u.key==='EFF') specs.push('Sampling 3 bln');
+
+    const nd=document.createElement('div');
+    nd.className='flow-node';nd.id='fnode-'+i;
     nd.innerHTML=`<div class="fn-top">
       <div class="fn-num" style="background:${u.numBg};color:${u.numColor}">${u.num}</div>
       <div style="flex:1">
@@ -706,40 +663,47 @@ function buildFlow(){
         </div>
         <div class="fn-sub">${u.sub}</div>
       </div>
-      <div class="fn-chevron" id="ch-${i}">›</div>
+      <div class="fn-chevron" id="fch-${i}">›</div>
     </div>
-    <div class="fn-specs">${u.specs.map(s=>`<span class="spec-pill">${s}</span>`).join('')}</div>`;
-    nd.onclick=()=>toggleDetail(i);g.appendChild(nd);
+    <div class="fn-specs">
+      ${specs.map((s,si)=>`<span class="spec-pill ${si===0?'hi':''}">${s}</span>`).join('')}
+    </div>`;
+    nd.onclick=()=>toggleFlowDetail(i,K);
+    g.appendChild(nd);
+
     if(u.arrow){
-      const aw=document.createElement('div');aw.className='flow-arr';aw.id='arr-'+i;
+      const aw=document.createElement('div');aw.className='flow-arr';aw.id='farr-'+i;
       aw.innerHTML=`<div class="arr-line"></div><div class="arr-head"></div><div class="arr-label">${u.arrow}</div>`;
       g.appendChild(aw);
     }
   });
 }
-function toggleDetail(idx){
+
+function toggleFlowDetail(idx,K){
   const panel=document.getElementById('detailPanel');
-  if(activeIdx===idx){
+  if(activeFlowIdx===idx){
     panel.innerHTML='';
-    document.getElementById('node-'+idx).classList.remove('active-node');
-    document.getElementById('ch-'+idx).style.transform='';
-    if(idx<UNITS.length-1)document.getElementById('arr-'+idx)?.classList.remove('arr-active');
-    activeIdx=-1;return;
+    document.getElementById('fnode-'+idx).classList.remove('active-node');
+    document.getElementById('fch-'+idx).style.transform='';
+    if(idx<UNIT_DEFS.length-1)document.getElementById('farr-'+idx)?.classList.remove('arr-active');
+    activeFlowIdx=-1;return;
   }
-  if(activeIdx>=0){
-    document.getElementById('node-'+activeIdx)?.classList.remove('active-node');
-    document.getElementById('ch-'+activeIdx).style.transform='';
-    if(activeIdx<UNITS.length-1)document.getElementById('arr-'+activeIdx)?.classList.remove('arr-active');
+  if(activeFlowIdx>=0){
+    document.getElementById('fnode-'+activeFlowIdx)?.classList.remove('active-node');
+    document.getElementById('fch-'+activeFlowIdx).style.transform='';
+    if(activeFlowIdx<UNIT_DEFS.length-1)document.getElementById('farr-'+activeFlowIdx)?.classList.remove('arr-active');
   }
-  activeIdx=idx;
-  document.getElementById('node-'+idx).classList.add('active-node');
-  document.getElementById('ch-'+idx).style.transform='rotate(90deg)';
-  if(idx<UNITS.length-1)document.getElementById('arr-'+idx)?.classList.add('arr-active');
-  const u=UNITS[idx];
+  activeFlowIdx=idx;
+  document.getElementById('fnode-'+idx).classList.add('active-node');
+  document.getElementById('fch-'+idx).style.transform='rotate(90deg)';
+  if(idx<UNIT_DEFS.length-1)document.getElementById('farr-'+idx)?.classList.add('arr-active');
+
+  const u=UNIT_DEFS[idx];
+  const rows=dimStr(K,u.key);
   panel.innerHTML=`<div class="det-panel">
     <div class="det-hdr">
       <div><span class="det-badge" style="background:${u.catBg};color:${u.catColor}">${u.num} ${u.cat}</span><h3>${u.label}</h3><p>${u.sub}</p></div>
-      <button class="close-btn" onclick="toggleDetail(${idx})">×</button>
+      <button class="close-btn" onclick="closeDetail(${idx})">×</button>
     </div>
     <div class="ipo-row">
       <div class="ipo-col"><div class="ipo-lbl inp">⬇ Input</div>${u.input.map(t=>`<div class="ipo-item">${t}</div>`).join('')}</div>
@@ -748,7 +712,10 @@ function toggleDetail(idx){
     </div>
     <div class="det-body">
       <div class="det-grid">
-        <div class="dsec"><h4>Dimensi bak</h4><table class="dim-tbl">${u.dim.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('')}</table></div>
+        <div class="dsec">
+          <h4>Dimensi bak — ${curKap.toLocaleString('id')} porsi/hari</h4>
+          <table class="dim-tbl">${rows.map((r,ri)=>`<tr><td>${r[0]}</td><td class="${ri===4?'hi':''}">${r[1]}</td></tr>`).join('')}</table>
+        </div>
         <div class="dsec"><h4>Peralatan</h4>${u.alat.map(a=>`<div class="eq-item"><div class="eq-nm">${a[0]}</div><div class="eq-sp">${a[1]}</div></div>`).join('')}</div>
         <div class="dsec"><h4>Bahan konstruksi</h4>${u.bahan.map(a=>`<div class="mat-item"><div class="mat-nm">${a[0]}</div><div class="mat-vl">${a[1]}</div></div>`).join('')}</div>
       </div>
@@ -757,6 +724,14 @@ function toggleDetail(idx){
     </div>
   </div>`;
   setTimeout(()=>panel.scrollIntoView({behavior:'smooth',block:'nearest'}),60);
+}
+
+function closeDetail(idx){
+  document.getElementById('detailPanel').innerHTML='';
+  document.getElementById('fnode-'+idx)?.classList.remove('active-node');
+  document.getElementById('fch-'+idx).style.transform='';
+  if(idx<UNIT_DEFS.length-1)document.getElementById('farr-'+idx)?.classList.remove('arr-active');
+  activeFlowIdx=-1;
 }
 
 /* ══ KALKULATOR ══ */
@@ -768,31 +743,32 @@ function hitungDebit(){
   const tbk=+document.getElementById('inp-tbk').value||20;
   const Qd=porsi*tb/1000,Qk=kar*tbk/1000,Qt=Qd+Qk;
   const Qsf=Qt*sf,Qdes=Math.ceil((Qt+Qsf)/5)*5,Qjam=Qdes/24;
-  let klas=Qdes>50?'x > 50 m³/hari':Qdes>3?'3 < x ≤ 50 m³/hari ★ BERLAKU':'x ≤ 3 m³/hari';
+  const klas=Qdes>50?'x > 50 m³/hari':Qdes>3?'3 < x ≤ 50 m³/hari ★':'x ≤ 3 m³/hari';
   document.getElementById('calcRows').innerHTML=`
     <div class="res-row"><span class="res-label">Q dari dapur</span><div><div class="res-val">${Qd.toFixed(1)} m³/hari</div><div class="res-note">${porsi} porsi × ${tb} L</div></div></div>
     <div class="res-row"><span class="res-label">Q dari karyawan</span><div><div class="res-val">${Qk.toFixed(2)} m³/hari</div><div class="res-note">${kar} orang × ${tbk} L</div></div></div>
     <div class="res-row"><span class="res-label">Total sebelum SF</span><div><div class="res-val">${Qt.toFixed(2)} m³/hari</div></div></div>
     <div class="res-row"><span class="res-label">Safety factor (${(sf*100).toFixed(0)}%)</span><div><div class="res-val">${Qsf.toFixed(2)} m³/hari</div></div></div>
-    <div class="res-row"><span class="res-label">Q desain (dibulatkan)</span><div><div class="res-val big">${Qdes} m³/hari</div></div></div>
+    <div class="res-row"><span class="res-label">Q desain</span><div><div class="res-val big">${Qdes} m³/hari</div></div></div>
     <div class="res-row"><span class="res-label">Q per jam</span><div><div class="res-val">${Qjam.toFixed(2)} m³/jam</div></div></div>
-    <div class="res-row"><span class="res-label">Klasifikasi baku mutu</span><div><div class="res-val" style="font-size:12px">${klas}</div></div></div>`;
+    <div class="res-row"><span class="res-label">Klasifikasi</span><div><div class="res-val" style="font-size:12px">${klas}</div></div></div>`;
+  const sc=Qdes/20;
   const uD=[
     {nm:"① Grease trap",vf:0.10,hrt:"2,4 jam",p:2.0,l:0.85,h:1.2,ht:1.5},
     {nm:"② Bak ekualisasi",vf:0.30,hrt:"7,2 jam",p:2.5,l:1.6,h:1.5,ht:1.8},
-    {nm:"③ MBBR anaerob",vf:0.25,hrt:"6,0 jam",p:2.0,l:1.67,h:1.5,ht:1.8},
+    {nm:"③ Unit anaerob",vf:0.25,hrt:"6,0 jam",p:2.0,l:1.67,h:1.5,ht:1.8},
     {nm:"④ MBBR aerob",vf:0.60,hrt:"14,4 jam",p:3.0,l:2.0,h:2.0,ht:2.3},
     {nm:"⑤ Clarifier",vf:0.15,hrt:"3,6 jam",p:'Ø'+Math.max(1.0,(Math.sqrt(Qdes*0.15/(Math.PI/4*2.5))).toFixed(1))+'m',l:'—',h:2.5,ht:3.0},
     {nm:"⑥ CCT",vf:0.025,hrt:"36 menit",p:1.0,l:0.6,h:0.8,ht:1.0},
     {nm:"⑦ Bak effluent",vf:0.005,hrt:"—",p:0.6,l:0.5,h:0.3,ht:0.5},
   ];
-  const sc=Qdes/20;
   document.getElementById('dimTbody').innerHTML=uD.map(u=>{
     const V=(Qdes*u.vf).toFixed(2);
-    const P=typeof u.p==='string'?u.p:(u.p*Math.pow(sc,1/3)).toFixed(1)+' m';
-    const L=u.l==='—'?'—':(u.l*Math.pow(sc,1/3)).toFixed(2)+' m';
+    const f=Math.pow(sc,1/3);
+    const P=typeof u.p==='string'?u.p:(u.p*f).toFixed(1)+' m';
+    const L=u.l==='—'?'—':(u.l*f).toFixed(2)+' m';
     return `<tr><td>${u.nm}</td><td class="mono">${V}</td><td class="mono">${P}</td><td class="mono">${L}</td><td class="mono">${u.h.toFixed(1)} m</td><td class="mono">${u.ht.toFixed(1)} m</td><td>${u.hrt}</td></tr>`;
-  }).join('')+`<tr style="font-weight:600;background:var(--accent-light)"><td>TOTAL</td><td class="mono">${(Qdes*1.085).toFixed(1)}</td><td colspan="5" style="color:var(--muted)">Kapasitas desain ${Qdes} m³/hari</td></tr>`;
+  }).join('')+`<tr style="font-weight:600;background:var(--accent-light)"><td>TOTAL</td><td class="mono">${(Qdes*1.43).toFixed(1)}</td><td colspan="5" style="color:var(--muted)">Kapasitas desain ${Qdes} m³/hari</td></tr>`;
 }
 
 /* ══ CHECKLIST ══ */
@@ -803,18 +779,17 @@ harian:[
   {t:"Cek kondisi blower (suhu, getaran, bunyi)",d:"Suhu motor < 60°C, tidak ada getaran tidak normal. Catat anomali",tag:"Harian",tc:"#1B5E3B",tb:"#E8F3EC"},
   {t:"Cek volume larutan NaOCl di tangki dosing",d:"Pastikan larutan cukup untuk 24 jam. Isi ulang jika < 20%",tag:"Harian",tc:"#1B5E3B",tb:"#E8F3EC"},
   {t:"Ukur sisa klorin di bak effluent",d:"Target 0,2–1,0 mg/L menggunakan DPD test kit. Catat hasil",tag:"Kritis",tc:"#7A2020",tb:"#FDF0F0"},
-  {t:"Visual check warna dan bau effluent",d:"Normal: jernih kekuningan, bau ringan. Abnormal: keruh / busuk → investigasi",tag:"Harian",tc:"#1B5E3B",tb:"#E8F3EC"},
+  {t:"Visual check warna dan bau effluent",d:"Normal: jernih kekuningan, bau ringan. Abnormal: keruh/busuk → investigasi",tag:"Harian",tc:"#1B5E3B",tb:"#E8F3EC"},
   {t:"Periksa gerakan media MBBR",d:"Media harus bergerak merata di seluruh reaktor saat aerasi aktif",tag:"Harian",tc:"#1B5E3B",tb:"#E8F3EC"},
   {t:"Catat pembacaan meter listrik IPAL",d:"Untuk monitoring energi dan deteksi kelainan konsumsi listrik",tag:"Harian",tc:"#1B5E3B",tb:"#E8F3EC"},
   {t:"Isi dan tanda tangani logbook harian",d:"Catat semua parameter, anomali, dan tindakan yang dilakukan",tag:"Wajib",tc:"#1A3A5C",tb:"#EAF0F8"},
 ],
 mingguan:[
-  {t:"Bersihkan screen / saringan kasar inlet",d:"Lepas dan cuci screen dengan air bertekanan. Pasang kembali dengan benar",tag:"Mingguan",tc:"#1A3A5C",tb:"#EAF0F8"},
+  {t:"Bersihkan screen / saringan kasar inlet",d:"Lepas dan cuci screen dengan air bertekanan. Pasang kembali",tag:"Mingguan",tc:"#1A3A5C",tb:"#EAF0F8"},
   {t:"Periksa dan bersihkan filter udara blower",d:"Ketuk filter untuk melepas debu. Ganti jika sudah kotor berat",tag:"Mingguan",tc:"#1A3A5C",tb:"#EAF0F8"},
   {t:"Inspeksi level lumpur clarifier",d:"Ukur sludge blanket. Jika > 60% zona settling: buka valve drain",tag:"Mingguan",tc:"#1A3A5C",tb:"#EAF0F8"},
   {t:"Inspeksi semua pipa, flange, dan sambungan",d:"Periksa kebocoran, retakan, atau korosi. Perbaiki segera",tag:"Mingguan",tc:"#1A3A5C",tb:"#EAF0F8"},
   {t:"Cek kondisi media MBBR secara visual",d:"Ambil beberapa media — periksa fisik, bau, dan warna biofilm",tag:"Mingguan",tc:"#1A3A5C",tb:"#EAF0F8"},
-  {t:"Bersihkan area sekitar IPAL",d:"Tidak ada genangan air, serangga, atau material berbahaya",tag:"Mingguan",tc:"#1A3A5C",tb:"#EAF0F8"},
 ],
 bulanan:[
   {t:"Backwash diffuser fine bubble",d:"Aerasi penuh tanpa air 15 menit untuk lepas sumbatan",tag:"Bulanan",tc:"#8B5E00",tb:"#FDF3DC"},
@@ -825,10 +800,10 @@ bulanan:[
   {t:"Bersihkan menyeluruh grease trap",d:"High-pressure water jet. Bersihkan semua lapisan lemak keras",tag:"Bulanan",tc:"#8B5E00",tb:"#FDF3DC"},
 ],
 triwulan:[
-  {t:"Pengambilan sampel resmi di titik penaatan",d:"Semua parameter Kepmen 2760/2025. Lab. terakreditasi KAN. WAJIB tiap 3 bulan",tag:"Hukum",tc:"#7A2020",tb:"#FDF0F0"},
-  {t:"Penyusunan laporan pemantauan",d:"Format laporan DLH Kota Tasikmalaya, lengkap dengan hasil lab. dan evaluasi baku mutu",tag:"Hukum",tc:"#7A2020",tb:"#FDF0F0"},
+  {t:"Pengambilan sampel resmi di titik penaatan",d:"Semua parameter Kepmen 2760/2025. Lab. KAN. WAJIB tiap 3 bulan",tag:"Hukum",tc:"#7A2020",tb:"#FDF0F0"},
+  {t:"Penyusunan laporan pemantauan",d:"Format laporan DLH Kota Tasikmalaya, lengkap hasil lab. dan evaluasi baku mutu",tag:"Hukum",tc:"#7A2020",tb:"#FDF0F0"},
   {t:"Submit laporan ke DLH Kota Tasikmalaya via SILH",d:"Sistem Informasi Pengelolaan Lingkungan Hidup — Diktum XIV Kepmen 2760/2025",tag:"Hukum",tc:"#7A2020",tb:"#FDF0F0"},
-  {t:"Inspeksi media MBBR: volume, kondisi, fill factor",d:"Jika berkurang > 5% dari desain: tambah media baru. Periksa kerusakan fisik",tag:"Triwulan",tc:"#5A0F7A",tb:"#F5EAF8"},
+  {t:"Inspeksi media MBBR: volume, kondisi, fill factor",d:"Jika berkurang > 5% dari desain: tambah media baru",tag:"Triwulan",tc:"#5A0F7A",tb:"#F5EAF8"},
   {t:"Evaluasi kinerja IPAL vs target baku mutu",d:"Bandingkan hasil lab. dengan baku mutu. Identifikasi parameter mendekati batas",tag:"Triwulan",tc:"#5A0F7A",tb:"#F5EAF8"},
 ],
 tahunan:[
@@ -842,11 +817,11 @@ startup:[
   {t:"Isi reaktor MBBR dengan air bersih hingga penuh",d:"Gunakan air PDAM atau sumur bersih. Periksa kebocoran terlebih dahulu",tag:"Start-Up",tc:"#0A4A3A",tb:"#E5F2EE"},
   {t:"Tambahkan inokulum bakteri",d:"Lumpur aktif dari IPAL lain (5–10% volume reaktor) atau bakteri starter komersial",tag:"Start-Up",tc:"#0A4A3A",tb:"#E5F2EE"},
   {t:"Tambahkan substrat / makanan bakteri",d:"Air limbah dapur 30–50% kapasitas desain, atau molasses 100–200 mg/L",tag:"Start-Up",tc:"#0A4A3A",tb:"#E5F2EE"},
-  {t:"Aktifkan aerasi reaktor MBBR aerob",d:"Pastikan DO 2–4 mg/L. Periksa gerakan media — harus merata di seluruh reaktor",tag:"Kritis",tc:"#7A2020",tb:"#FDF0F0"},
-  {t:"Pantau pH harian selama seeding",d:"Target pH 6,5–8,0. Jika turun < 6,5: tambah soda ash. Catat dalam logbook",tag:"Start-Up",tc:"#0A4A3A",tb:"#E5F2EE"},
-  {t:"Periksa pertumbuhan biofilm (hari ke-7)",d:"Ambil media — lapisan tipis slime coklat kekuningan harus terlihat di permukaan",tag:"Start-Up",tc:"#0A4A3A",tb:"#E5F2EE"},
-  {t:"Naikkan debit air limbah secara bertahap",d:"Minggu 2: 50% kapasitas → Minggu 3: 75% → Minggu 4: 100%. Pantau BOD tiap tahap",tag:"Start-Up",tc:"#0A4A3A",tb:"#E5F2EE"},
-  {t:"Verifikasi keberhasilan seeding",d:"BOD effluent ≤ 50 mg/L dan TSS ≤ 50 mg/L stabil selama 3 hari berturut-turut",tag:"Kritis",tc:"#7A2020",tb:"#FDF0F0"},
+  {t:"Aktifkan aerasi reaktor MBBR aerob",d:"Pastikan DO 2–4 mg/L. Periksa gerakan media — harus merata",tag:"Kritis",tc:"#7A2020",tb:"#FDF0F0"},
+  {t:"Pantau pH harian selama seeding",d:"Target pH 6,5–8,0. Jika < 6,5: tambah soda ash. Catat logbook",tag:"Start-Up",tc:"#0A4A3A",tb:"#E5F2EE"},
+  {t:"Periksa pertumbuhan biofilm (hari ke-7)",d:"Ambil media — lapisan tipis slime coklat kekuningan harus terlihat",tag:"Start-Up",tc:"#0A4A3A",tb:"#E5F2EE"},
+  {t:"Naikkan debit bertahap",d:"Minggu 2: 50% → Minggu 3: 75% → Minggu 4: 100%. Pantau BOD tiap tahap",tag:"Start-Up",tc:"#0A4A3A",tb:"#E5F2EE"},
+  {t:"Verifikasi keberhasilan seeding",d:"BOD effluent ≤ 50 mg/L dan TSS ≤ 50 mg/L stabil 3 hari berturut-turut",tag:"Kritis",tc:"#7A2020",tb:"#FDF0F0"},
 ]};
 const CS={};let curCL='harian';
 function showCL(k,btn){curCL=k;document.querySelectorAll('.cl-tab').forEach(b=>b.classList.remove('active'));btn.classList.add('active');renderCL(k);}
@@ -860,53 +835,53 @@ function togCL(k,i){if(!CS[k])CS[k]=[];CS[k][i]=!CS[k][i];renderCL(k);}
 /* ══ TROUBLESHOOTING ══ */
 const TS=[
 {icon:"🟡",q:"Effluent BOD/COD melebihi baku mutu",unit:"MBBR aerob",sev:"H",sevL:"Kritis",
-cause:["Beban organik influen terlalu tinggi (overloading)","Biofilm MBBR tidak matang atau terkena shock load","DO dalam reaktor aerob terlalu rendah (< 1 mg/L)","HRT efektif lebih pendek dari desain"],
-fix:["Kurangi debit influen ke MBBR sementara 50–70%","Periksa dan perbaiki aerasi — cek blower dan diffuser","Tambah inokulum bakteri aktif dari IPAL lain","Periksa bypass atau short-circuit aliran"],
+cause:["Beban organik influen terlalu tinggi (overloading)","Biofilm MBBR tidak matang atau terkena shock load","DO dalam reaktor aerob terlalu rendah (< 1 mg/L)"],
+fix:["Kurangi debit influen sementara 50–70%","Periksa dan perbaiki aerasi — cek blower dan diffuser","Tambah inokulum bakteri aktif dari IPAL lain"],
 prev:["Pertahankan DO reaktor aerob ≥ 2 mg/L sepanjang waktu","Jaga debit stabil dengan ekualisasi yang berfungsi baik","Ukur BOD/COD mingguan sebagai early warning"]},
 {icon:"💨",q:"Bau busuk / H₂S dari reaktor",unit:"MBBR aerob",sev:"M",sevL:"Sedang",
-cause:["DO < 0,5 mg/L di reaktor aerob (kondisi anaerobik)","Blower mati atau kapasitas aerasi tidak cukup","Diffuser tersumbat, distribusi udara tidak merata","Beban organik sangat tinggi menghabiskan oksigen"],
-fix:["Nyalakan blower cadangan segera","Backwash diffuser bertekanan 15 menit","Kurangi debit influen hingga kondisi aerobik pulih","Tambah aerator permukaan sementara jika perlu"],
+cause:["DO < 0,5 mg/L di reaktor aerob (kondisi anaerobik)","Blower mati atau kapasitas aerasi tidak cukup","Diffuser tersumbat, distribusi udara tidak merata"],
+fix:["Nyalakan blower cadangan segera","Backwash diffuser bertekanan 15 menit","Kurangi debit influen hingga kondisi aerobik pulih"],
 prev:["Selalu pertahankan 1 blower cadangan siap operasi","Pasang DO meter online dengan alarm < 1 mg/L","Bersihkan diffuser setiap bulan"]},
 {icon:"🔵",q:"Media MBBR tidak bergerak / mengendap",unit:"MBBR aerob",sev:"H",sevL:"Kritis",
-cause:["Diffuser tersumbat total — udara tidak tersebar merata","Blower mati atau kapasitas udara tidak cukup","Fill factor terlalu tinggi (> 45%) — terlalu padat","Media menempel akibat akumulasi lemak"],
-fix:["Matikan aerasi 30 menit lalu aktifkan kembali, bersihkan diffuser","Periksa pipa manifold udara: kebocoran atau sumbatan","Kurangi volume media jika fill factor terbukti > 45%","Flush reaktor dengan air bersih untuk bersihkan lemak"],
+cause:["Diffuser tersumbat total — udara tidak tersebar","Blower mati atau kapasitas tidak cukup","Fill factor terlalu tinggi (> 45%)"],
+fix:["Matikan aerasi 30 menit lalu aktifkan kembali, bersihkan diffuser","Periksa pipa manifold udara: kebocoran atau sumbatan","Kurangi volume media jika fill factor terbukti > 45%"],
 prev:["Backwash diffuser rutin setiap bulan","Pastikan grease trap berfungsi baik","Monitor fill factor setiap triwulan"]},
 {icon:"🟤",q:"Effluent keruh / TSS tinggi",unit:"Clarifier",sev:"M",sevL:"Sedang",
-cause:["Surface Overflow Rate terlalu tinggi — debit berlebih","Lumpur tidak dibuang — sludge blanket terlalu tinggi","Biofloc pecah menjadi partikel kecil akibat turbulensi","Deflector center feed rusak atau lepas"],
-fix:["Kurangi debit ke clarifier, cek debit aktual vs desain","Buka valve drain lumpur hingga level normal","Periksa deflector center feed — pastikan tidak rusak","Periksa pipa overflow clarifier — pastikan tidak tersumbat"],
-prev:["Pantau level sludge blanket setiap minggu","Buang excess sludge secara terjadwal (bulanan)","Pastikan debit tidak melebihi kapasitas desain"]},
+cause:["Surface Overflow Rate terlalu tinggi","Lumpur tidak dibuang — sludge blanket terlalu tinggi","Deflector center feed rusak atau lepas"],
+fix:["Kurangi debit ke clarifier","Buka valve drain lumpur hingga level normal","Periksa dan perbaiki deflector center feed"],
+prev:["Pantau level sludge blanket setiap minggu","Buang excess sludge secara terjadwal","Pastikan debit tidak melebihi kapasitas desain"]},
 {icon:"🟠",q:"Grease trap cepat penuh / lemak melimpah",unit:"Grease trap",sev:"M",sevL:"Sedang",
-cause:["Kandungan minyak & lemak sangat tinggi","Frekuensi pembersihan tidak mencukupi","Suhu air limbah terlalu tinggi — lemak sulit memisah","Tidak ada screen sebelum grease trap"],
-fix:["Tingkatkan frekuensi pembersihan 2× sehari saat beban tinggi","Pasang screen tambahan sebelum inlet","Kurangi suhu air limbah dengan mendinginkan sisa masakan","Pertimbangkan tambah volume atau unit paralel"],
-prev:["Bersihkan grease trap setiap hari tanpa pengecualian","Edukasi staf dapur — tidak buang minyak langsung ke drain","Pasang screen 5–10 mm sebelum inlet grease trap"]},
+cause:["Kandungan minyak & lemak sangat tinggi","Frekuensi pembersihan tidak mencukupi","Tidak ada screen sebelum grease trap"],
+fix:["Tingkatkan frekuensi pembersihan 2× sehari saat beban tinggi","Pasang screen tambahan sebelum inlet","Pertimbangkan tambah volume atau unit paralel"],
+prev:["Bersihkan grease trap setiap hari tanpa pengecualian","Edukasi staf dapur — tidak buang minyak langsung ke drain","Pasang screen 5–10 mm sebelum inlet"]},
 {icon:"🫧",q:"Busa berlebih di reaktor MBBR aerob",unit:"MBBR aerob",sev:"L",sevL:"Ringan",
-cause:["Konsentrasi deterjen/surfaktan tinggi dalam air limbah","Konsentrasi biomassa rendah (MLSS rendah saat startup)","Aerasi berlebihan untuk kondisi beban saat itu"],
+cause:["Konsentrasi deterjen/surfaktan tinggi","Konsentrasi biomassa rendah (startup)","Aerasi berlebihan untuk kondisi beban saat itu"],
 fix:["Tambahkan anti-foam alami: minyak nabati 1–2 mL/m³","Kurangi intensitas aerasi sementara 20–30%","Tingkatkan return sludge untuk menambah MLSS"],
-prev:["Batasi jenis dan jumlah deterjen di dapur","Pantau MLSS reaktor bulanan","Gunakan diffuser fine bubble yang tidak menghasilkan turbulensi berlebih"]},
+prev:["Batasi jenis dan jumlah deterjen di dapur","Pantau MLSS reaktor bulanan","Gunakan diffuser fine bubble yang tepat"]},
 {icon:"🔴",q:"pH effluent terlalu rendah (< 6,0)",unit:"Reaktor biologis",sev:"M",sevL:"Sedang",
-cause:["Nitrifikasi aktif menghasilkan asam nitrat","Air limbah dapur bersifat asam (bahan makanan asam)","Alkalinitas air baku rendah — buffer tidak cukup"],
-fix:["Tambahkan soda ash (Na₂CO₃) ke ekualisasi — dosis 50–200 mg/L","Periksa pH air limbah raw untuk identifikasi sumber","Kurangi debit sementara hingga pH stabil"],
-prev:["Pantau pH harian di effluent dan di inlet ekualisasi","Pertahankan alkalinitas > 100 mg/L sebagai CaCO₃","Siapkan stok soda ash dan sistem dosing otomatis"]},
+cause:["Nitrifikasi aktif menghasilkan asam nitrat","Air limbah dapur bersifat asam","Alkalinitas air baku rendah"],
+fix:["Tambahkan soda ash (Na₂CO₃) ke ekualisasi — 50–200 mg/L","Periksa pH air limbah raw","Kurangi debit sementara hingga pH stabil"],
+prev:["Pantau pH harian di effluent dan inlet ekualisasi","Pertahankan alkalinitas > 100 mg/L CaCO₃","Siapkan stok soda ash dan sistem dosing"]},
 {icon:"☁️",q:"Bau klorin sangat menyengat di effluent",unit:"CCT",sev:"M",sevL:"Sedang",
-cause:["Dosis klorin berlebih dari set point","Dosing pump bermasalah — mengalir terlalu banyak","Konsentrasi NaOCl dalam tangki terlalu pekat"],
-fix:["Kurangi laju dosing pump 10–20%, ukur ulang sisa klorin","Kalibrasi ulang dosing pump dengan gelas ukur","Encerkan larutan NaOCl ke konsentrasi 1–2%"],
-prev:["Kalibrasi dosing pump setiap bulan","Ukur sisa klorin harian dan catat tren","Pasang dosing pump dengan kontrol proporsional terhadap flow"]},
+cause:["Dosis klorin berlebih dari set point","Dosing pump bermasalah","Konsentrasi NaOCl terlalu pekat"],
+fix:["Kurangi laju dosing pump 10–20%, ukur ulang sisa klorin","Kalibrasi ulang dosing pump","Encerkan larutan NaOCl ke konsentrasi 1–2%"],
+prev:["Kalibrasi dosing pump setiap bulan","Ukur sisa klorin harian","Pasang dosing pump dengan kontrol proporsional terhadap flow"]},
 {icon:"⚡",q:"Pompa submersible tidak menyala",unit:"Bak ekualisasi",sev:"H",sevL:"Kritis",
-cause:["MCB / breaker trip karena overload atau korsleting","Motor pompa terbakar — panas berlebih","Level switch rusak — tidak ada sinyal","Kabel listrik putus atau koneksi longgar"],
-fix:["Periksa panel listrik: reset MCB — cari penyebab trip dulu","Aktifkan pompa cadangan segera","Periksa level switch: manual override untuk tes","Hubungi teknisi elektrikal jika motor terbakar"],
-prev:["Tes pompa cadangan setiap minggu (run 5 menit)","Pasang thermal overload protection pada panel","Periksa kabel dan konektor setiap bulan"]},
+cause:["MCB / breaker trip karena overload atau korsleting","Motor pompa terbakar","Level switch rusak"],
+fix:["Periksa panel listrik: reset MCB — cari penyebab trip dulu","Aktifkan pompa cadangan segera","Periksa level switch: manual override untuk tes"],
+prev:["Tes pompa cadangan setiap minggu (run 5 menit)","Pasang thermal overload protection","Periksa kabel dan konektor setiap bulan"]},
 {icon:"🌫️",q:"Effluent berwarna kecoklatan pekat",unit:"Clarifier / MBBR",sev:"M",sevL:"Sedang",
-cause:["Excess sludge tidak dibuang cukup lama","Biofilm terlepas massal dari media (shock load)","Clarifier overloaded — SOR melebihi kapasitas"],
-fix:["Buang lumpur dari clarifier segera","Kurangi debit 30–50% sementara","Periksa kondisi biofilm media — apakah terjadi detachment massal"],
-prev:["Monitor visual effluent harian","Buang excess sludge secara rutin","Hindari perubahan beban atau kondisi operasi mendadak"]},
+cause:["Excess sludge tidak dibuang cukup lama","Biofilm terlepas massal (shock load)","Clarifier overloaded"],
+fix:["Buang lumpur dari clarifier segera","Kurangi debit 30–50% sementara","Periksa kondisi biofilm media MBBR"],
+prev:["Monitor visual effluent harian","Buang excess sludge secara rutin","Hindari perubahan beban mendadak"]},
 {icon:"🧪",q:"Fecal coliform melebihi 1.000 MPN/100mL",unit:"CCT",sev:"H",sevL:"Kritis",
-cause:["Dosis klorin tidak cukup — sisa klorin < 0,2 mg/L","Waktu kontak terlalu singkat — debit terlalu tinggi","TSS tinggi sehingga bakteri terlindungi di partikel","Larutan NaOCl kedaluwarsa atau terlalu encer"],
-fix:["Naikkan dosis klorin 50%, ukur sisa klorin target 0,5–1,0 mg/L","Periksa HRT CCT aktual: kurangi debit jika melebihi desain","Perbaiki kinerja clarifier untuk turunkan TSS","Ganti larutan NaOCl dengan yang baru (simpan maks. 30 hari)"],
-prev:["Gunakan NaOCl segar — beli untuk habis dalam 2–4 minggu","Ukur sisa klorin harian, pertahankan ≥ 0,2 mg/L","Pantau TSS effluent bulanan — clarifier harus TSS ≤ 30 mg/L sebelum CCT"]},
+cause:["Dosis klorin tidak cukup — sisa < 0,2 mg/L","Waktu kontak terlalu singkat — debit terlalu tinggi","NaOCl kedaluwarsa atau terlalu encer"],
+fix:["Naikkan dosis klorin 50%, target sisa 0,5–1,0 mg/L","Kurangi debit jika HRT CCT kurang dari desain","Ganti larutan NaOCl dengan yang baru (maks. 30 hari)"],
+prev:["Gunakan NaOCl segar — beli untuk habis dalam 2–4 minggu","Ukur sisa klorin harian, pertahankan ≥ 0,2 mg/L","Pantau TSS bulanan — clarifier harus TSS ≤ 30 mg/L"]},
 {icon:"💧",q:"Debit air limbah jauh melebihi kapasitas desain",unit:"Sistem keseluruhan",sev:"H",sevL:"Kritis",
-cause:["Kapasitas porsi aktual melebihi 2.000 porsi/hari","Kebocoran air bersih masuk ke saluran limbah","Hujan masuk ke saluran air limbah (inflow)"],
+cause:["Kapasitas porsi aktual melebihi desain IPAL","Kebocoran air bersih masuk ke saluran limbah","Hujan masuk ke saluran air limbah (inflow)"],
 fix:["Identifikasi sumber debit berlebih: periksa sambungan pipa","Perbaiki sambungan pipa bocor","Jika kapasitas porsi meningkat: evaluasi dan upgrade IPAL"],
-prev:["Ukur debit air limbah mingguan — bandingkan dengan desain","Laporkan rencana peningkatan kapasitas dapur ke DLH Kota Tasikmalaya","Pastikan saluran air limbah tidak terhubung dengan air hujan"]}
+prev:["Ukur debit mingguan — bandingkan dengan desain","Laporkan rencana peningkatan kapasitas ke DLH Kota Tasikmalaya","Pastikan saluran air limbah tidak terhubung dengan air hujan"]}
 ];
 function buildTS(){
   const acc=document.getElementById('tsAccordion');
@@ -936,52 +911,52 @@ function togTS(i,btn){
 /* ══ GLOSARIUM ══ */
 const GL=[
 {t:"Aerasi",d:"Proses penyuplai oksigen ke air limbah melalui blower dan diffuser untuk mendukung aktivitas mikroorganisme aerobik.",cat:"Proses"},
-{t:"Aerob",d:"Kondisi dengan oksigen bebas (O₂) tersedia. Mikroorganisme aerobik menggunakan O₂ sebagai akseptor elektron untuk mendegradasi bahan organik.",cat:"Proses"},
-{t:"Anaerob",d:"Kondisi tanpa oksigen bebas. Bakteri anaerob mendegradasi senyawa organik tanpa membutuhkan oksigen, menghasilkan CH₄ dan CO₂.",cat:"Proses"},
-{t:"Baku mutu",d:"Ukuran batas atau kadar maksimum unsur pencemar yang ditoleransi dalam air limbah yang dibuang ke lingkungan (Kepmen 2760/2025).",cat:"Regulasi"},
-{t:"Biofilm",d:"Komunitas mikroorganisme yang tumbuh melekat pada permukaan media (media MBBR), terlindungi dalam matriks polimer ekstraseluler.",cat:"Biologi"},
-{t:"Blower",d:"Peralatan mekanis (roots atau centrifugal) penghasil udara bertekanan untuk aerasi reaktor MBBR. Wajib ada unit cadangan.",cat:"Peralatan"},
-{t:"BOD",d:"Biochemical Oxygen Demand — kebutuhan oksigen biokimiawi untuk mendegradasi bahan organik secara biologis dalam 5 hari pada 20°C. Satuan mg/L.",cat:"Parameter"},
-{t:"CCT",d:"Chlorine Contact Tank — bak kontak klorin untuk proses desinfeksi air limbah olahan sebelum dibuang ke lingkungan.",cat:"Unit"},
-{t:"Clarifier",d:"Bak pengendap akhir tempat biomassa tersuspensi (biofloc) dipisahkan dari air olahan secara gravitasi setelah proses biologis.",cat:"Unit"},
+{t:"Aerob",d:"Kondisi dengan oksigen bebas tersedia. Mikroorganisme aerobik menggunakan O₂ untuk mendegradasi bahan organik.",cat:"Proses"},
+{t:"Anaerob",d:"Kondisi tanpa oksigen bebas. Bakteri anaerob mendegradasi senyawa organik tanpa oksigen, menghasilkan CH₄ dan CO₂.",cat:"Proses"},
+{t:"Baku mutu",d:"Batas maksimum kadar pencemar yang diperbolehkan dalam air limbah yang dibuang ke lingkungan (Kepmen 2760/2025).",cat:"Regulasi"},
+{t:"Biofilm",d:"Komunitas mikroorganisme yang tumbuh melekat pada permukaan media MBBR, terlindungi dalam matriks polimer ekstraseluler.",cat:"Biologi"},
+{t:"Blower",d:"Peralatan mekanis penghasil udara bertekanan untuk aerasi reaktor MBBR. Wajib ada unit cadangan.",cat:"Peralatan"},
+{t:"BOD",d:"Biochemical Oxygen Demand — kebutuhan oksigen biokimiawi untuk degradasi bahan organik dalam 5 hari pada 20°C. Satuan mg/L.",cat:"Parameter"},
+{t:"CCT",d:"Chlorine Contact Tank — bak kontak klorin untuk proses desinfeksi air limbah sebelum dibuang ke lingkungan.",cat:"Unit"},
+{t:"Clarifier",d:"Bak pengendap akhir tempat biomassa tersuspensi (biofloc) dipisahkan dari air olahan secara gravitasi.",cat:"Unit"},
 {t:"COD",d:"Chemical Oxygen Demand — kebutuhan oksigen kimiawi untuk mengoksidasi semua bahan organik. Lebih besar dari BOD. Satuan mg/L.",cat:"Parameter"},
-{t:"Denitrifikasi",d:"Proses biologis pengubahan nitrat (NO₃⁻) menjadi gas nitrogen (N₂) oleh bakteri dalam kondisi anoksik/anaerob.",cat:"Proses"},
-{t:"Desinfeksi",d:"Proses inaktivasi atau pemusnahan mikroorganisme patogen menggunakan klorin (NaOCl) sebelum air olahan dibuang ke lingkungan.",cat:"Proses"},
+{t:"Denitrifikasi",d:"Proses biologis pengubahan nitrat (NO₃⁻) menjadi gas nitrogen (N₂) dalam kondisi anoksik/anaerob.",cat:"Proses"},
+{t:"Desinfeksi",d:"Proses inaktivasi mikroorganisme patogen menggunakan klorin (NaOCl) sebelum air olahan dibuang ke lingkungan.",cat:"Proses"},
 {t:"Diffuser",d:"Alat penyebar udara fine bubble (gelembung < 2 mm) di dasar reaktor aerob untuk mendistribusikan oksigen dan menggerakkan media MBBR.",cat:"Peralatan"},
-{t:"DLH",d:"Dinas Lingkungan Hidup — instansi pemerintah daerah (Kota Tasikmalaya) yang menerima laporan pemantauan baku mutu air limbah SPPG setiap triwulan.",cat:"Regulasi"},
-{t:"DO",d:"Dissolved Oxygen — oksigen terlarut dalam air. Target di reaktor MBBR aerob: 2–4 mg/L untuk mendukung degradasi BOD dan nitrifikasi. Satuan mg/L.",cat:"Parameter"},
-{t:"Dosing pump",d:"Pompa berdosis (peristaltic) yang menginjeksikan larutan kimia (NaOCl) dalam jumlah terukur dan teratur ke dalam aliran air.",cat:"Peralatan"},
-{t:"Ekualisasi",d:"Proses penyeragaman debit dan konsentrasi air limbah dalam bak tampungan sebelum unit biologis. Melindungi biofilm dari shock load.",cat:"Proses"},
-{t:"Effluent",d:"Air olahan yang telah melewati seluruh unit pengolahan IPAL dan siap dibuang ke lingkungan. Harus memenuhi baku mutu Kepmen 2760/2025.",cat:"Umum"},
-{t:"Excess sludge",d:"Lumpur biologis berlebih dari pertumbuhan biomassa di reaktor dan clarifier, dibuang berkala ke fasilitas pengelolaan lumpur berizin.",cat:"Umum"},
-{t:"Fecal coliform",d:"Indikator bakteriologis pencemaran feses. Baku mutu Kepmen 2760/2025 untuk SPPG: ≤ 1.000 MPN/100mL. Satuan MPN/100mL.",cat:"Parameter"},
-{t:"Fill factor",d:"Persentase volume reaktor MBBR yang diisi media plastik. Kepmen 2760/2025: 35% untuk media 550 m²/m³, 25% untuk 800 m²/m³.",cat:"Desain"},
-{t:"Grease trap",d:"Unit pemisah minyak dan lemak (pre-treatment) sebelum air limbah masuk ke unit biologis. Wajib dibersihkan setiap hari.",cat:"Unit"},
+{t:"DLH",d:"Dinas Lingkungan Hidup — instansi pemerintah daerah (Kota Tasikmalaya) yang menerima laporan pemantauan baku mutu air limbah SPPG.",cat:"Regulasi"},
+{t:"DO",d:"Dissolved Oxygen — oksigen terlarut dalam air. Target di reaktor MBBR aerob: 2–4 mg/L. Satuan mg/L.",cat:"Parameter"},
+{t:"Dosing pump",d:"Pompa berdosis (peristaltic) yang menginjeksikan larutan kimia (NaOCl) dalam jumlah terukur ke dalam aliran air.",cat:"Peralatan"},
+{t:"Ekualisasi",d:"Proses penyeragaman debit dan konsentrasi air limbah dalam bak tampungan sebelum unit biologis.",cat:"Proses"},
+{t:"Effluent",d:"Air olahan yang telah melewati seluruh unit IPAL dan dibuang ke lingkungan. Harus memenuhi baku mutu Kepmen 2760/2025.",cat:"Umum"},
+{t:"Excess sludge",d:"Lumpur biologis berlebih dari pertumbuhan biomassa, dibuang berkala ke fasilitas pengelolaan lumpur berizin.",cat:"Umum"},
+{t:"Fecal coliform",d:"Indikator pencemaran feses. Baku mutu Kepmen 2760/2025: ≤ 1.000 MPN/100mL. Satuan MPN/100mL.",cat:"Parameter"},
+{t:"Fill factor",d:"Persentase volume reaktor MBBR yang diisi media plastik. Kepmen 2760/2025: 35% untuk media 550 m²/m³.",cat:"Desain"},
+{t:"Grease trap",d:"Unit pemisah minyak dan lemak (pre-treatment) sebelum air limbah masuk unit biologis. Wajib dibersihkan setiap hari.",cat:"Unit"},
 {t:"HDPE",d:"High Density Polyethylene — material plastik keras, tahan kimia dan korosi. Digunakan untuk media MBBR, tangki, dan pipa.",cat:"Material"},
 {t:"HOCl",d:"Asam hipoklorit — bentuk aktif klorin pada pH 6–8 yang efektif menginaktivasi bakteri. Berasal dari disolusi NaOCl dalam air.",cat:"Kimia"},
 {t:"HRT",d:"Hydraulic Retention Time — waktu tinggal rata-rata air dalam unit proses. HRT = Volume / Debit. Satuan jam.",cat:"Desain"},
 {t:"Influen",d:"Air limbah yang masuk ke unit pengolahan IPAL. Karakteristik influen menentukan desain dan dimensi IPAL.",cat:"Umum"},
 {t:"IPAL",d:"Instalasi Pengolahan Air Limbah — rangkaian unit proses fisik, kimia, dan biologis untuk mengolah air limbah hingga memenuhi baku mutu.",cat:"Umum"},
-{t:"KAN",d:"Komite Akreditasi Nasional — lembaga yang memberikan akreditasi kepada laboratorium penguji. Lab. wajib terakreditasi KAN untuk laporan resmi.",cat:"Regulasi"},
+{t:"KAN",d:"Komite Akreditasi Nasional — lembaga akreditasi laboratorium penguji. Lab. wajib terakreditasi KAN untuk laporan resmi.",cat:"Regulasi"},
 {t:"Kepmen 2760/2025",d:"Keputusan Menteri LH/BPLH No. 2760 Tahun 2025 — regulasi utama yang mewajibkan SPPG memiliki IPAL dan menetapkan standar teknologi MBBR.",cat:"Regulasi"},
-{t:"Klorinasi",d:"Proses penambahan klorin (NaOCl atau kaporit) ke air olahan untuk membunuh bakteri patogen. Dilakukan di CCT sebelum effluent dibuang.",cat:"Proses"},
+{t:"Klorinasi",d:"Proses penambahan klorin ke air olahan untuk membunuh bakteri patogen. Dilakukan di CCT sebelum effluent dibuang.",cat:"Proses"},
 {t:"MBG",d:"Makan Bergizi Gratis — program nasional penyediaan makanan bergizi bagi masyarakat, diselenggarakan oleh SPPG.",cat:"Umum"},
 {t:"MBBR",d:"Moving Bed Biofilm Reactor — teknologi pengolahan biologis menggunakan media plastik bergerak bebas. Teknologi wajib sesuai Kepmen 2760/2025.",cat:"Teknologi"},
-{t:"MLSS",d:"Mixed Liquor Suspended Solids — konsentrasi total padatan tersuspensi (termasuk biomassa aktif) dalam campuran air dan lumpur di reaktor.",cat:"Parameter"},
-{t:"NaOCl",d:"Sodium hipoklorit — desinfektan cair (10–12%) lebih mudah dan aman ditangani. Digunakan sebagai bahan desinfeksi di CCT.",cat:"Kimia"},
+{t:"MLSS",d:"Mixed Liquor Suspended Solids — konsentrasi total padatan tersuspensi termasuk biomassa aktif dalam reaktor biologis.",cat:"Parameter"},
+{t:"NaOCl",d:"Sodium hipoklorit — desinfektan cair (10–12%), lebih mudah dan aman ditangani. Digunakan di CCT.",cat:"Kimia"},
 {t:"Nitrifikasi",d:"Proses biologis oksidasi amoniak (NH₄⁺) menjadi nitrit lalu nitrat oleh Nitrosomonas dan Nitrobacter. Butuh DO ≥ 2 mg/L.",cat:"Proses"},
-{t:"pH",d:"Derajat keasaman/kebasaan (skala 0–14). Baku mutu Kepmen 2760/2025 untuk effluent SPPG: 6–9. Target operasi MBBR: 6,5–8,0.",cat:"Parameter"},
-{t:"Return sludge",d:"Lumpur dari dasar clarifier yang dikembalikan ke reaktor MBBR aerob (20–30% dari debit influen) untuk menjaga konsentrasi biomassa.",cat:"Proses"},
-{t:"Screen",d:"Saringan mekanis di inlet untuk menahan padatan kasar, dan di outlet reaktor MBBR untuk mencegah media plastik lolos.",cat:"Peralatan"},
-{t:"Seeding",d:"Proses pembibitan biofilm pada media MBBR dengan menambahkan inokulum bakteri aktif. Diperlukan sebelum IPAL beroperasi normal (2–4 minggu).",cat:"Proses"},
+{t:"pH",d:"Derajat keasaman/kebasaan (skala 0–14). Baku mutu Kepmen 2760/2025 effluent SPPG: 6–9. Target operasi MBBR: 6,5–8,0.",cat:"Parameter"},
+{t:"Return sludge",d:"Lumpur dari clarifier yang dikembalikan ke reaktor MBBR aerob (20–30% dari debit influen) untuk menjaga biomassa.",cat:"Proses"},
+{t:"Screen",d:"Saringan mekanis di inlet untuk menahan padatan kasar, dan di outlet reaktor untuk mencegah media MBBR lolos.",cat:"Peralatan"},
+{t:"Seeding",d:"Pembibitan biofilm pada media MBBR dengan inokulum bakteri aktif sebelum IPAL beroperasi normal (2–4 minggu).",cat:"Proses"},
 {t:"SILH",d:"Sistem Informasi Pengelolaan Lingkungan Hidup — platform digital pelaporan pengelolaan lingkungan kepada pemerintah daerah.",cat:"Regulasi"},
-{t:"Shock load",d:"Fluktuasi mendadak beban organik (konsentrasi atau debit) yang dapat mengganggu kinerja biofilm dan menyebabkan kegagalan pengolahan.",cat:"Proses"},
-{t:"SOR",d:"Surface Overflow Rate — laju aliran per satuan luas permukaan clarifier. Harus dijaga ≤ 4 m³/m²·jam agar floc tidak terbawa ke effluent.",cat:"Desain"},
-{t:"SPPG",d:"Satuan Pelayanan Pemenuhan Gizi — unit operasional program MBG yang menyelenggarakan dapur produksi makanan. Wajib memiliki IPAL.",cat:"Umum"},
-{t:"THM",d:"Trihalometan — senyawa karsinogenik terbentuk jika dosis klorin berlebih bereaksi dengan bahan organik. Harus dihindari.",cat:"Kimia"},
-{t:"Titik penaatan",d:"Titik resmi pengambilan sampel air limbah untuk pemantauan baku mutu. Ditetapkan di outlet bak effluent. Wajib dipantau setiap 3 bulan.",cat:"Regulasi"},
-{t:"TSS",d:"Total Suspended Solids — padatan tersuspensi total. Baku mutu Kepmen 2760/2025 untuk effluent SPPG: ≤ 50 mg/L. Satuan mg/L.",cat:"Parameter"},
-{t:"Weir",d:"Pelimpah / ambang melingkar di bagian atas clarifier tempat air supernatan mengalir keluar menuju saluran launder dan effluent.",cat:"Peralatan"},
+{t:"Shock load",d:"Fluktuasi mendadak beban organik yang dapat mengganggu kinerja biofilm dan menyebabkan kegagalan pengolahan.",cat:"Proses"},
+{t:"SOR",d:"Surface Overflow Rate — laju aliran per satuan luas clarifier. Harus ≤ 4 m³/m²·jam agar floc tidak terbawa ke effluent.",cat:"Desain"},
+{t:"SPPG",d:"Satuan Pelayanan Pemenuhan Gizi — unit operasional program MBG yang menyelenggarakan dapur produksi makanan.",cat:"Umum"},
+{t:"THM",d:"Trihalometan — senyawa karsinogenik terbentuk jika dosis klorin berlebih bereaksi dengan bahan organik.",cat:"Kimia"},
+{t:"Titik penaatan",d:"Titik resmi pengambilan sampel air limbah untuk pemantauan baku mutu di outlet bak effluent. Wajib dipantau tiap 3 bulan.",cat:"Regulasi"},
+{t:"TSS",d:"Total Suspended Solids — padatan tersuspensi total. Baku mutu Kepmen 2760/2025 untuk effluent SPPG: ≤ 50 mg/L.",cat:"Parameter"},
+{t:"Weir",d:"Pelimpah melingkar di bagian atas clarifier tempat air supernatan mengalir keluar menuju saluran launder.",cat:"Peralatan"},
 ].sort((a,b)=>a.t.localeCompare(b.t));
 function buildGloss(){
   let html='',lastL='';
@@ -1011,7 +986,12 @@ function showTab(id,btn){
 }
 
 /* ══ INIT ══ */
-buildFlow();hitungDebit();renderCL('harian');buildTS();buildGloss();
+renderKapInfo();
+renderFlow();
+hitungDebit();
+renderCL('harian');
+buildTS();
+buildGloss();
 </script>
 </body>
 </html>
